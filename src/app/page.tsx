@@ -1,5 +1,6 @@
 import Image from "next/image";
 import portrait from "@/assets/portrait.png";
+import aboutPhoto from "@/assets/about-photo.webp";
 import { Badge } from "@/components/Badge/Badge";
 import { Button } from "@/components/Button/Button";
 import {
@@ -118,20 +119,19 @@ export default function Home() {
           aria-labelledby="about-title"
           className="mt-section grid items-center gap-8 pt-8 md:grid-cols-12"
         >
-          {/* Фото з гілкою. TODO: замінити портрет на фото за роботою, тоді дати йому alt. */}
+          {/* Фото в рамці `sage`, як портрет на першому екрані; гілочка виглядає з-за верхнього правого кута. */}
           <div className="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none xl:col-span-4">
-            <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute -bottom-6 -left-6 w-2/3 fill-line/60">
-              <circle cx="50" cy="50" r="50" />
-            </svg>
-            <div className="relative overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
-              <Image
-                src={portrait}
-                alt=""
-                sizes="(max-width: 768px) 90vw, 30vw"
-                className="aspect-portrait w-full object-cover object-top"
-              />
+            <div className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
+              <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
+                <Image
+                  src={aboutPhoto}
+                  alt="Svitlana, UI/UX designer"
+                  sizes="(max-width: 768px) 90vw, 30vw"
+                  className="aspect-portrait w-full object-cover object-top"
+                />
+              </div>
             </div>
-            <Branch className="absolute -bottom-8 -left-6 h-auto w-28 text-sage motion-safe:animate-float md:-left-14 md:w-32" />
+            <Branch className="absolute -right-2 -top-6 h-auto w-1/5 rotate-12 text-sage motion-safe:animate-float md:-right-6" />
           </div>
 
           <div className="flex flex-col md:col-span-7 xl:col-span-5">
@@ -162,8 +162,8 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8">
-              <Button href="#services" variant="secondary" arrow>
-                How I work
+              <Button href="/about" variant="secondary" arrow>
+                More about me
               </Button>
             </div>
           </div>
