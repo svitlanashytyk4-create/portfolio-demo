@@ -34,7 +34,7 @@ export const contactCopy = {
   messageTooLong: `Your message must be ${MESSAGE_MAX_LENGTH} characters or fewer`,
   submit: "Send request",
   submitting: "Sending…",
-  success: "Thank you, your request has been sent. I will get back to you soon.",
+  success: "Thank you, your request has been sent. I'll reply within a day.",
   /** Перед адресою пошти, яка йде посиланням. */
   sendFailed: "Your request wasn't sent. Please try again or email me at",
 } as const;

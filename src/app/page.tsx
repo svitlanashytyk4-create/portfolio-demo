@@ -2,6 +2,7 @@ import Image from "next/image";
 import portrait from "@/assets/portrait.png";
 import { Badge } from "@/components/Badge/Badge";
 import { Button } from "@/components/Button/Button";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 import { Navigation } from "@/components/Navigation/Navigation";
 import {
   Branch,
@@ -49,15 +50,17 @@ export default function Home() {
     <div id="home" className="mx-auto max-w-content px-4 md:px-8">
       {/* ---------- Шапка ---------- */}
       <header className="relative flex items-center justify-between gap-6 pt-8">
+        {/* mr-auto: на вузькому екрані меню й перемикач мови стоять праворуч разом. */}
         <a
           href="#home"
-          className="whitespace-nowrap text-caption uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="mr-auto whitespace-nowrap text-caption uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Svitlana Design
         </a>
         <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
         <Navigation activeHref="#home" />
         <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
+        <LanguageSwitcher current="en" />
         <Star className="hidden lg:block" />
       </header>
 
@@ -122,6 +125,11 @@ export default function Home() {
             </div>
           ))}
         </section>
+        {/* Для кого: одне речення під смугою (план, розділ 3, пункт 1). */}
+        <p className="mx-auto mt-6 max-w-content text-center text-lead">
+          For owners and teams of websites and web products who need a clear interface, including B2B SaaS products
+          with admin pages.
+        </p>
 
         {/* ---------- Про мене ---------- */}
         <section

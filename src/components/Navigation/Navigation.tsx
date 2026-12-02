@@ -15,7 +15,7 @@ export interface NavigationProps {
 }
 
 const linkBase =
-  "uppercase transition-colors hover:text-accent-ink " +
+  "whitespace-nowrap uppercase transition-colors hover:text-accent-ink " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const activeClasses = "text-ink underline decoration-accent decoration-2 underline-offset-8";
@@ -79,7 +79,7 @@ export function Navigation({ items = defaultNavItems, activeHref, ariaLabel = "M
   return (
     <nav ref={rootRef} aria-label={ariaLabel} className="relative font-serif text-caption">
       {/* Широкий екран: пункти в рядок */}
-      <ul className="hidden items-center gap-8 md:flex">
+      <ul className="hidden items-center gap-6 md:flex lg:gap-8">
         {items.map((item) => (
           <li key={item.href}>{link(item, "")}</li>
         ))}
