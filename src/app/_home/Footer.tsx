@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { defaultNavItems } from "@/components/Navigation/nav-items";
 import { Branch, Star } from "./decor";
+import { FooterNav } from "./FooterNav";
 
 /**
  * Прямі контакти. Якщо `href` порожній, контакт показується текстом без посилання.
@@ -40,17 +40,7 @@ export async function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer">
-          <ul className="flex flex-col gap-2">
-            {defaultNavItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className={`${linkClass} text-body`}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <FooterNav />
 
         <div className="flex flex-col gap-2">
           <p className="text-caption uppercase text-surface">Contacts</p>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
-import { Navigation } from "@/components/Navigation/Navigation";
 import { Star } from "./_home/decor";
 import { Footer } from "./_home/Footer";
+import { HeaderNav } from "./_home/HeaderNav";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Svitlana Design
             </Link>
             <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
-            <Navigation activeHref="/#home" />
+            <HeaderNav />
             <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
             <LanguageSwitcher current="en" />
             <Star className="hidden lg:block" />

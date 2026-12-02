@@ -186,3 +186,90 @@ export function IconCalendar() {
   );
 }
 
+
+/* ---------- Сторінка «Контакти»: іконки каналів ---------- */
+
+export function IconMail() {
+  return (
+    <FactIcon>
+      <rect x="3" y="7" width="26" height="18" />
+      <path d="M3 8l13 10 13-10" />
+    </FactIcon>
+  );
+}
+
+export function IconWhatsApp() {
+  return (
+    <FactIcon>
+      <path d="M16 4a12 12 0 0 0-10.4 18L4 28l6.2-1.6A12 12 0 1 0 16 4z" />
+      <path d="M12 11c0 5 4 9 9 9l1.5-2.5-3-1.5-1.5 1.5c-1.5-.5-3-2-3.5-3.5l1.5-1.5-1.5-3z" />
+    </FactIcon>
+  );
+}
+
+export function IconLinkedIn() {
+  return (
+    <FactIcon>
+      <rect x="4" y="4" width="24" height="24" />
+      <path d="M10 14v8M10 10v.5M15 22v-8M15 17.5c0-2 1.5-3.5 3.5-3.5S22 15.5 22 17.5V22" />
+    </FactIcon>
+  );
+}
+
+export function IconFile() {
+  return (
+    <FactIcon>
+      <path d="M8 3h11l6 6v20H8z" />
+      <path d="M19 3v6h6M12 16h9M12 20h9M12 24h5" />
+    </FactIcon>
+  );
+}
+
+/**
+ * Гілочка-графіка тонкою лінією: вигнуте стебло й контурні листки з прожилками, без заливки.
+ * Легша за `Branch`; колір задавай класом (наприклад text-sage). Без анімації.
+ */
+export function BranchLine({ className = "" }: { className?: string }) {
+  // Листок: загострений контур від основи (0,0) до кінчика (0,-34) і прожилка посередині.
+  const leaf = "M0 0C9 -9 9 -25 0 -34C-9 -25 -9 -9 0 0Z";
+  const vein = "M0 -3L0 -30";
+  const leaves = [
+    { x: 68, y: 262, angle: -55 },
+    { x: 69, y: 236, angle: 52 },
+    { x: 69, y: 206, angle: -50 },
+    { x: 71, y: 178, angle: 48 },
+    { x: 72, y: 148, angle: -46 },
+    { x: 74, y: 120, angle: 44 },
+    { x: 75, y: 92, angle: -40 },
+    { x: 77, y: 66, angle: 38 },
+    { x: 78, y: 42, angle: -30 },
+    { x: 80, y: 24, angle: 8 },
+  ];
+  return (
+    <svg aria-hidden="true" width="150" height="300" viewBox="0 0 150 300" fill="none" className={className}>
+      <g stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M66 296C62 236 70 150 80 24" />
+        {leaves.map(({ x, y, angle }) => (
+          <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${angle})`}>
+            <path d={leaf} />
+            <path d={vein} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Дві гілочки `BranchLine` разом, як маленький букетик: висока ліворуч і нижча віддзеркалена
+ * праворуч, стебла сходяться внизу. Колір `sage`, без анімації.
+ * Ширину й місце задавай через className, зокрема `relative` або `absolute` (друга гілочка позиціюється від обгортки).
+ */
+export function BranchPair({ className = "relative" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={className}>
+      <BranchLine className="h-auto w-2/3 -rotate-12 text-sage" />
+      <BranchLine className="absolute bottom-0 left-1/3 h-auto w-1/2 -scale-x-100 rotate-12 text-sage" />
+    </div>
+  );
+}

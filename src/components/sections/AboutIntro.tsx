@@ -1,6 +1,6 @@
 import Image from "next/image";
 import aboutPhoto from "@/assets/about-photo.webp";
-import { Branch, IconFolder, IconLayers, Rule, Star } from "@/app/_home/decor";
+import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/_home/decor";
 
 /*
  * Сторінка /about, перша секція: хто я, навчання, чесно про досвід і факти.
@@ -18,7 +18,10 @@ const facts = [
 export function AboutIntro() {
   return (
     <section aria-labelledby="about-page-title" className="mt-section grid items-center gap-8 md:grid-cols-12">
-      <div className="flex flex-col md:col-span-7">
+      {/* isolate: гілочки з -z-10 лягають за текст, але над фоном сторінки. */}
+      <div className="relative isolate flex flex-col md:col-span-7">
+        {/* Дві гілочки тонкою лінією як ледь помітний фон за текстом (прозорість 20 %), у правому нижньому куті колонки. */}
+        <BranchPair className="absolute bottom-0 right-0 -z-10 w-1/2 opacity-20 sm:w-1/3 md:w-2/5" />
         <p className="font-script text-script-sm text-accent-ink lg:text-script">Nice to meet you</p>
         <div className="flex items-center gap-2">
           <Rule width={81} strokeWidth={2} />
@@ -39,8 +42,8 @@ export function AboutIntro() {
         </p>
       </div>
 
-      {/* Фото в рамці `sage`, як у розділі «Про мене» на головній; гілочка у верхньому правому куті. */}
-      <div className="relative md:col-span-5">
+      {/* Фото в рамці `sage`, як у розділі «Про мене» на головній. */}
+      <div className="md:col-span-5">
         <div className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
           <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
             <Image
@@ -52,7 +55,6 @@ export function AboutIntro() {
             />
           </div>
         </div>
-        <Branch className="absolute -right-2 -top-6 h-auto w-1/5 rotate-12 text-sage motion-safe:animate-float md:-right-6" />
       </div>
 
       <dl className="flex flex-col divide-y divide-canvas/30 bg-sage p-8 text-canvas md:col-span-12 md:flex-row md:divide-x md:divide-y-0">

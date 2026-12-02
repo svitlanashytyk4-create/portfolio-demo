@@ -12,8 +12,18 @@ export interface NavItem {
 
 export const defaultNavItems: NavItem[] = [
   { label: "Home", href: "/#home" },
-  { label: "About me", href: "/#about" },
+  { label: "About me", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Works", href: "/#works" },
-  { label: "Contacts", href: "/#contacts" },
+  { label: "Contacts", href: "/contact" },
 ];
+
+/**
+ * `href` пункту меню для поточної сторінки: "/" → "/#home", "/about" → "/about",
+ * "/contact" → "/contact". Пункти-якорі головної (Services, Works) не відповідають
+ * жодній сторінці. Для сторінки без пункту в меню — undefined.
+ */
+export function currentNavHref(pathname: string, items: NavItem[] = defaultNavItems): string | undefined {
+  if (pathname === "/") return items.find((item) => item.href === "/#home")?.href;
+  return items.find((item) => !item.href.includes("#") && item.href === pathname)?.href;
+}

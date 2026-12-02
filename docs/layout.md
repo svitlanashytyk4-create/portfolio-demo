@@ -14,7 +14,7 @@
 
 1. **Логотип** «Svitlana Design» (`text-caption`, великі літери) — посилання на `/#home`.
 2. **Тонка лінія** кольору `accent` (лише від 1024 px).
-3. **Головне меню** — компонент `Navigation`. Пункти в `src/components/Navigation/nav-items.ts`: Home, About me, Services, Works, Contacts → `/#home`, `/#about`, `/#services`, `/#works`, `/#contacts`. Активний пункт — `activeHref="/#home"`. До 768 px меню згортається в кнопку «Menu».
+3. **Головне меню** — компонент `Navigation`. Пункти в `src/components/Navigation/nav-items.ts`: Home, About me, Services, Works, Contacts → `/#home`, `/about` (сторінка «Про мене»), `/#services`, `/#works`, `/contact` (сторінка «Контакти»). Меню вставляє `src/app/_home/HeaderNav.tsx`: активний пункт визначається за адресою сторінки (`currentNavHref` у `nav-items.ts`) — Home на головній, About me на `/about`, Contacts на `/contact`. До 768 px меню згортається в кнопку «Menu».
 4. **Друга лінія** `accent` (лише від 1024 px).
 5. **Перемикач мови** — компонент `LanguageSwitcher`, `current="en"`. UK поки вимкнена з підказкою «Українська версія скоро».
 6. **Зірочка** `accent` (лише від 1024 px).
@@ -28,7 +28,7 @@
 - Смуга `sage` з відступом зверху `section` і внутрішніми полями `p-8`. Текст лише `canvas` і `surface`.
 - **Три колонки** (від 768 px; на телефоні одна під одною):
   1. «Svitlana Design» (посилання на `/#home`), рукописне «Design that makes sense», рядок «Clients in Ukraine and worldwide» із зірочкою.
-  2. Меню з тими самими пунктами, що й у шапці (`nav-items.ts`).
+  2. Меню з тими самими пунктами, що й у шапці (`nav-items.ts`), у `src/app/_home/FooterNav.tsx`. Пункт поточної сторінки підкреслений `accent` і має `aria-current="page"`: Home на головній, About me на `/about`, Contacts на `/contact`.
   3. «Contacts»: WhatsApp (`https://wa.me/491754909291`), Telegram (`https://t.me/SvitlanaShytyk`) — у новій вкладці; Email (`mailto:svitlanashytyk4@gmail.com`).
 - **Нижній рядок** під тонкою лінією: «© [рік] Svitlana Design» і «Back to top» із зірочкою (посилання на `/#home`). Рік кешується й оновлюється сам.
 - **Гілочка** праворуч, напівпрозора, кольору `line` — лише від 768 px.
@@ -36,5 +36,6 @@
 ## Правила
 
 - Якорі в шапці й футері пишемо з `/`: `/#about`, а не `#about`. Так посилання працюють з будь-якої сторінки, не лише з головної.
+- Пункти «About me» і «Contacts» ведуть на сторінки `/about` і `/contact`, решта — на розділи головної.
 - Посилання на `/` в шапці й футері — через `Link` з `next/link` (цього вимагає лінтер Next); вигляд той самий, що й у звичайного `<a>`.
-- Коли з'являться інші сторінки (кейси, 404, `/uk`), активний пункт меню треба буде визначати за сторінкою: зараз завжди активний Home.
+- Активний пункт у шапці й футері визначає одна функція `currentNavHref`; для нової сторінки з пунктом у меню нічого додатково робити не треба.

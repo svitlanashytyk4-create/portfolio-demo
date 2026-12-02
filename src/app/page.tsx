@@ -4,7 +4,7 @@ import aboutPhoto from "@/assets/about-photo.webp";
 import { Badge } from "@/components/Badge/Badge";
 import { Button } from "@/components/Button/Button";
 import {
-  Branch,
+  BranchPair,
   IconCalendar,
   IconClock,
   IconComputer,
@@ -119,8 +119,8 @@ export default function Home() {
           aria-labelledby="about-title"
           className="mt-section grid items-center gap-8 pt-8 md:grid-cols-12"
         >
-          {/* Фото в рамці `sage`, як портрет на першому екрані; гілочка виглядає з-за верхнього правого кута. */}
-          <div className="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none xl:col-span-4">
+          {/* Фото в рамці `sage`, як портрет на першому екрані. */}
+          <div className="mx-auto w-full max-w-sm md:col-span-5 md:max-w-none xl:col-span-4">
             <div className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
               <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
                 <Image
@@ -131,10 +131,12 @@ export default function Home() {
                 />
               </div>
             </div>
-            <Branch className="absolute -right-2 -top-6 h-auto w-1/5 rotate-12 text-sage motion-safe:animate-float md:-right-6" />
           </div>
 
-          <div className="flex flex-col md:col-span-7 xl:col-span-5">
+          {/* isolate: гілочки з -z-10 лягають за текст, але над фоном сторінки. */}
+          <div className="relative isolate flex flex-col md:col-span-7 xl:col-span-5">
+            {/* Дві гілочки тонкою лінією як ледь помітний фон за текстом (прозорість 20 %), у правому нижньому куті колонки. */}
+            <BranchPair className="absolute bottom-0 right-0 -z-10 w-1/2 opacity-20 sm:w-1/3 md:w-2/5 xl:w-1/2" />
             <p className="font-script text-script-sm text-accent-ink lg:text-script">Nice to meet you</p>
             <div className="flex items-center gap-2">
               <Rule width={81} strokeWidth={2} />
