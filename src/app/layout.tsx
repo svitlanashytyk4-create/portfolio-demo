@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { Navigation } from "@/components/Navigation/Navigation";
+import { Star } from "./_home/decor";
+import { Footer } from "./_home/Footer";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -20,10 +25,36 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+/**
+ * Спільне для всіх сторінок: обгортка (ширина контенту й поля), шапка з меню
+ * й перемикачем мови, футер. Сторінки їх не повторюють. Опис: docs/layout.md.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body className="overflow-x-clip">{children}</body>
+      <body className="overflow-x-clip">
+        <div id="home" className="mx-auto max-w-content px-4 md:px-8">
+          {/* ---------- Шапка ---------- */}
+          <header className="relative flex items-center justify-between gap-6 pt-8">
+            {/* mr-auto: на вузькому екрані меню й перемикач мови стоять праворуч разом. */}
+            <Link
+              href="/#home"
+              className="mr-auto whitespace-nowrap text-caption uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Svitlana Design
+            </Link>
+            <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
+            <Navigation activeHref="/#home" />
+            <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
+            <LanguageSwitcher current="en" />
+            <Star className="hidden lg:block" />
+          </header>
+
+          {children}
+
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

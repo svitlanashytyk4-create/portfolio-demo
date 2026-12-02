@@ -11,9 +11,9 @@ export interface NavItem {
 }
 
 export const defaultNavItems: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "About me", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Works", href: "#works" },
-  { label: "Contacts", href: "#contacts" },
+  { label: "Home", href: "/#home" },
+  { label: "About me", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Works", href: "/#works" },
+  { label: "Contacts", href: "/#contacts" },
 ];

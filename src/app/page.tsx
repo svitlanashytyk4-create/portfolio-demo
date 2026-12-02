@@ -2,8 +2,6 @@ import Image from "next/image";
 import portrait from "@/assets/portrait.png";
 import { Badge } from "@/components/Badge/Badge";
 import { Button } from "@/components/Button/Button";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
-import { Navigation } from "@/components/Navigation/Navigation";
 import {
   Branch,
   IconCalendar,
@@ -22,7 +20,6 @@ import {
   Star,
 } from "./_home/decor";
 import { ContactForm } from "./_home/ContactForm";
-import { Footer } from "./_home/Footer";
 
 const services = [
   { icon: <IconComputer />, title: "UX/UI design", text: "Websites & web products" },
@@ -46,24 +43,8 @@ const terms = [
 ];
 
 export default function Home() {
+  // Шапка, футер і спільна обгортка сторінки — у src/app/layout.tsx.
   return (
-    <div id="home" className="mx-auto max-w-content px-4 md:px-8">
-      {/* ---------- Шапка ---------- */}
-      <header className="relative flex items-center justify-between gap-6 pt-8">
-        {/* mr-auto: на вузькому екрані меню й перемикач мови стоять праворуч разом. */}
-        <a
-          href="#home"
-          className="mr-auto whitespace-nowrap text-caption uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        >
-          Svitlana Design
-        </a>
-        <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
-        <Navigation activeHref="#home" />
-        <span aria-hidden="true" className="hidden flex-1 border-t border-accent lg:block" />
-        <LanguageSwitcher current="en" />
-        <Star className="hidden lg:block" />
-      </header>
-
       <main>
         {/* ---------- Hero ---------- */}
         <section className="mt-section grid items-end gap-8 md:grid-cols-5">
@@ -312,8 +293,5 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
   );
 }

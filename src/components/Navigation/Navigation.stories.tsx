@@ -31,8 +31,8 @@ const description = `
 import { Navigation } from "@/components/Navigation/Navigation";
 
 <header className="relative flex items-center justify-between gap-6">
-  <a href="#home">Svitlana Design</a>
-  <Navigation activeHref="#works" />
+  <a href="/#home">Svitlana Design</a>
+  <Navigation activeHref="/#works" />
 </header>
 \`\`\`
 `;
@@ -54,7 +54,7 @@ const meta = {
     ariaLabel: { control: "text" },
   },
   args: {
-    activeHref: "#home",
+    activeHref: "/#home",
   },
   // Шапка й текст під нею показують, що відкритий список не зсуває сторінку.
   render: (args) => (

@@ -49,10 +49,11 @@
 
 ## Правила
 
-Заповнимо далі.
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Посилання
 
 - План сайту: [docs/site-plan.md](docs/site-plan.md)
+- Спільне для всіх сторінок (шапка, футер, обгортка): [docs/layout.md](docs/layout.md)
 - Сайт: https://portfolio-demo-khaki-seven.vercel.app
 - Storybook (токени й компоненти): https://portfolio-demo-khaki-seven.vercel.app/storybook, локально `npm run storybook` → http://localhost:6006. Збирається в `public/storybook` командою `npm run build`; тека в `.gitignore`, вручну не редагуй.

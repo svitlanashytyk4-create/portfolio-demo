@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { defaultNavItems } from "@/components/Navigation/nav-items";
 import { Branch, Star } from "./decor";
 
@@ -29,9 +30,9 @@ export async function Footer() {
 
       <div className="relative grid gap-8 md:grid-cols-3">
         <div className="flex flex-col gap-3">
-          <a href="#home" className={`${linkClass} text-caption uppercase`}>
+          <Link href="/#home" className={`${linkClass} text-caption uppercase`}>
             Svitlana Design
-          </a>
+          </Link>
           <p className="font-script text-script-sm text-surface">Design that makes sense</p>
           <p className="flex items-center gap-2 text-body text-surface">
             Clients in Ukraine and worldwide
@@ -76,10 +77,10 @@ export async function Footer() {
 
       <div className="relative mt-8 flex flex-col gap-4 border-t border-canvas/30 pt-6 md:flex-row md:items-center md:justify-between">
         <p className="text-caption text-surface">© {year} Svitlana Design</p>
-        <a href="#home" className={`${linkClass} inline-flex items-center gap-2 text-caption uppercase`}>
+        <Link href="/#home" className={`${linkClass} inline-flex items-center gap-2 text-caption uppercase`}>
           <Star />
           Back to top
-        </a>
+        </Link>
       </div>
     </footer>
   );
