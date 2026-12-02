@@ -26,7 +26,7 @@
 Компонент `Footer` у `src/app/_home/Footer.tsx`, стоїть після вмісту сторінки.
 
 - Смуга `sage` з відступом зверху `section` і внутрішніми полями `p-8`. Текст лише `canvas` і `surface`.
-- **Три колонки** (від 768 px; на телефоні одна під одною):
+- **Три колонки** (від 768 px; на телефоні одна під одною), вміст кожної вирівняний по центру:
   1. «Svitlana Design» (посилання на `/#home`), рукописне «Design that makes sense», рядок «Clients in Ukraine and worldwide» із зірочкою.
   2. Меню з тими самими пунктами, що й у шапці (`nav-items.ts`), у `src/app/_home/FooterNav.tsx`. Пункт поточної сторінки підкреслений `accent` і має `aria-current="page"`: Home на головній, About me на `/about`, Contacts на `/contact`.
   3. «Contacts»: WhatsApp (`https://wa.me/491754909291`), Telegram (`https://t.me/SvitlanaShytyk`) — у новій вкладці; Email (`mailto:svitlanashytyk4@gmail.com`).

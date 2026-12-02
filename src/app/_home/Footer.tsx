@@ -28,13 +28,13 @@ export async function Footer() {
     <footer className="relative mt-section overflow-hidden bg-sage p-8 text-canvas">
       <Branch className="pointer-events-none absolute bottom-16 right-2 hidden h-auto w-20 rotate-45 text-line opacity-60 md:block" />
 
-      <div className="relative grid gap-8 md:grid-cols-3">
-        <div className="flex flex-col gap-3">
+      <div className="relative grid gap-8 text-center md:grid-cols-3">
+        <div className="flex flex-col items-center gap-3">
           <Link href="/#home" className={`${linkClass} text-caption uppercase`}>
             Svitlana Design
           </Link>
           <p className="font-script text-script-sm text-surface">Design that makes sense</p>
-          <p className="flex items-center gap-2 text-body text-surface">
+          <p className="flex items-center justify-center gap-2 text-body text-surface">
             Clients in Ukraine and worldwide
             <Star />
           </p>
@@ -42,9 +42,9 @@ export async function Footer() {
 
         <FooterNav />
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-2">
           <p className="text-caption uppercase text-surface">Contacts</p>
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col items-center gap-2">
             {contacts.map((contact) => (
               <li key={contact.label}>
                 {contact.href ? (

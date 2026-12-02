@@ -17,7 +17,7 @@ export function FooterNav() {
 
   return (
     <nav aria-label="Footer">
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col items-center gap-2">
         {defaultNavItems.map((item) => {
           const current = item.href === activeHref;
           return (
