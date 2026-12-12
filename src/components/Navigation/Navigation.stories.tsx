@@ -32,7 +32,7 @@ import { Navigation } from "@/components/Navigation/Navigation";
 
 <header className="relative flex items-center justify-between gap-6">
   <a href="/#home">Svitlana Design</a>
-  <Navigation activeHref="/#works" />
+  <Navigation activeHref="/work" />
 </header>
 \`\`\`
 `;

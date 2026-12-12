@@ -38,7 +38,7 @@ const description = `
 \`\`\`tsx
 import { Button } from "@/components/Button/Button";
 
-<Button href="#works" size="lg" arrow>View my work</Button>
+<Button href="/work" size="lg" arrow>View my work</Button>
 <Button href="#contacts" variant="secondary" size="lg">Let's work together</Button>
 <Button type="submit" disabled disabledReason="Заповніть email, щоб надіслати">Надіслати</Button>
 \`\`\`

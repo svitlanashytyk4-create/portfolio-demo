@@ -7,8 +7,11 @@ export interface WorkCardProps {
   description: string;
   /** Адреса сторінки кейсу. Уся картка — одне посилання. */
   href: string;
-  /** Обкладинка, імпортована з `src/assets` (`import cover from "@/assets/…"`). */
-  image: StaticImageData;
+  /**
+   * Обкладинка: імпортована з `src/assets` (`import cover from "@/assets/…"`)
+   * або шлях від `public`, як його дає Keystatic (`/images/work/<slug>/cover.jpg`).
+   */
+  image: StaticImageData | string;
   /** Опис обкладинки для скрінрідера: що на ній зображено. */
   imageAlt: string;
 }
@@ -27,12 +30,10 @@ export function WorkCard({ title, description, href, image, imageAlt }: WorkCard
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       }
     >
-      <Image
-        src={image}
-        alt={imageAlt}
-        sizes="(max-width: 768px) 100vw, 33vw"
-        className="aspect-cover w-full object-cover"
-      />
+      {/* fill: розмір файлу за шляхом невідомий, тому картинка заповнює рамку aspect-cover. */}
+      <div className="relative aspect-cover w-full">
+        <Image src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+      </div>
       <div className="flex flex-col gap-2 p-6">
         <h3 className="text-heading group-hover:underline">{title}</h3>
         <p className="text-body text-ink-muted">{description}</p>

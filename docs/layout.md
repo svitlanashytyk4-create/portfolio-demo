@@ -14,7 +14,7 @@
 
 1. **Логотип** «Svitlana Design» (`text-caption`, великі літери) — посилання на `/#home`.
 2. **Тонка лінія** кольору `accent` (лише від 1024 px).
-3. **Головне меню** — компонент `Navigation`. Пункти в `src/components/Navigation/nav-items.ts`: Home, About me, Services, Works, Contacts → `/#home`, `/about` (сторінка «Про мене»), `/#services`, `/#works`, `/contact` (сторінка «Контакти»). Меню вставляє `src/app/(site)/_home/HeaderNav.tsx`: активний пункт визначається за адресою сторінки (`currentNavHref` у `nav-items.ts`) — Home на головній, About me на `/about`, Contacts на `/contact`. До 768 px меню згортається в кнопку «Menu».
+3. **Головне меню** — компонент `Navigation`. Пункти в `src/components/Navigation/nav-items.ts`: Home, About me, Services, Works, Contacts → `/#home`, `/about` (сторінка «Про мене»), `/#services`, `/work` (сторінка робіт), `/contact` (сторінка «Контакти»). Меню вставляє `src/app/(site)/_home/HeaderNav.tsx`: активний пункт визначається за адресою сторінки (`currentNavHref` у `nav-items.ts`) — Home на головній, About me на `/about`, Works на `/work` і на сторінках кейсів `/work/<slug>`, Contacts на `/contact`. До 768 px меню згортається в кнопку «Menu».
 4. **Друга лінія** `accent` (лише від 1024 px).
 5. **Перемикач мови** — компонент `LanguageSwitcher`, `current="en"`. UK поки вимкнена з підказкою «Українська версія скоро».
 6. **Зірочка** `accent` (лише від 1024 px).

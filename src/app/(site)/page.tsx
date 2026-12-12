@@ -66,7 +66,7 @@ export default function Home() {
               explore options faster; the decisions and the final design are mine.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="#works" size="lg" arrow>
+              <Button href="/work" size="lg" arrow>
                 View my work
               </Button>
               <Button href="#contacts" variant="secondary" size="lg">
