@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import portrait from "@/assets/portrait.png";
 import aboutPhoto from "@/assets/about-photo.webp";
 import { Badge } from "@/components/Badge/Badge";
@@ -21,6 +22,7 @@ import {
   Star,
 } from "./_home/decor";
 import { ContactForm } from "./_home/ContactForm";
+import { HomeWorks, HomeWorksFallback } from "./_home/HomeWorks";
 
 const services = [
   { icon: <IconComputer />, title: "UX/UI design", text: "Websites & web products" },
@@ -265,9 +267,14 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------- Роботи: три кейси з Keystatic і кнопка на /work ---------- */}
+        <Suspense fallback={<HomeWorksFallback />}>
+          <HomeWorks />
+        </Suspense>
+
         {/* ---------- Заявка ---------- */}
         <section id="contacts" aria-labelledby="contacts-title" className="mt-section pt-8">
-          {/* Роздільник: відділяє заявку від кнопки розділу «Послуги й процес». */}
+          {/* Роздільник: відділяє заявку від кнопки попереднього розділу. */}
           <div aria-hidden="true" className="flex items-center gap-4">
             <span className="flex-1 border-t border-line" />
             <Star />
