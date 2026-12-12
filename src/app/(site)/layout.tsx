@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 import { Star } from "./_home/decor";
 import { Footer } from "./_home/Footer";
 import { HeaderNav } from "./_home/HeaderNav";
+import { PreviewBanner } from "./_preview/PreviewBanner";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -54,6 +56,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <Footer />
         </div>
+
+        {/* Плашка режиму превʼю чернеток; поза превʼю нічого не показує. */}
+        <Suspense fallback={null}>
+          <PreviewBanner />
+        </Suspense>
       </body>
     </html>
   );

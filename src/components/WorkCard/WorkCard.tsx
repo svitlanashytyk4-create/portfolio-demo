@@ -14,13 +14,18 @@ export interface WorkCardProps {
   image: StaticImageData | string;
   /** Опис обкладинки для скрінрідера: що на ній зображено. */
   imageAlt: string;
+  /**
+   * Показати обкладинку як є, без оптимізації Next.js. Потрібне в режимі превʼю чернеток,
+   * де картинка йде прямо з GitHub. Звичайно не став.
+   */
+  unoptimized?: boolean;
 }
 
 /**
  * Картка роботи: обкладинка `aspect-cover`, назва й короткий опис.
  * Уся картка — посилання на кейс.
  */
-export function WorkCard({ title, description, href, image, imageAlt }: WorkCardProps) {
+export function WorkCard({ title, description, href, image, imageAlt, unoptimized = false }: WorkCardProps) {
   return (
     <a
       href={href}
@@ -32,7 +37,14 @@ export function WorkCard({ title, description, href, image, imageAlt }: WorkCard
     >
       {/* fill: розмір файлу за шляхом невідомий, тому картинка заповнює рамку aspect-cover. */}
       <div className="relative aspect-cover w-full">
-        <Image src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, 33vw"
+          unoptimized={unoptimized}
+          className="object-cover"
+        />
       </div>
       <div className="flex flex-col gap-2 p-6">
         <h3 className="text-heading group-hover:underline">{title}</h3>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Star } from "@/app/(site)/_home/decor";
 import { Button } from "@/components/Button/Button";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
-import { getPublishedWorks } from "./_data/works";
+import { isPreviewAsset } from "./_data/preview";
+import { getWorks } from "./_data/works";
 
 export const metadata: Metadata = {
   title: "Works — Svitlana, UI designer",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function WorksPage() {
-  const works = await getPublishedWorks();
+  const works = await getWorks();
 
   return (
     <main>
@@ -52,6 +53,7 @@ export default async function WorksPage() {
                   description={work.summary}
                   href={`/work/${work.slug}`}
                   image={work.cover}
+                  unoptimized={isPreviewAsset(work.cover)}
                   imageAlt={work.coverAlt}
                 />
               </li>

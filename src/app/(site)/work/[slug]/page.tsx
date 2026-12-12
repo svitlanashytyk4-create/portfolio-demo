@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { Rule, Star } from "@/app/(site)/_home/decor";
 import { Button } from "@/components/Button/Button";
 import { CaseContent } from "../_data/CaseContent";
+import { isPreviewAsset } from "../_data/preview";
 import { getPublishedSlugs, getWork } from "../_data/works";
 
 /*
  * Сторінка кейсу /work/<slug>. Дані — з Keystatic (src/content/work/<slug>.mdoc).
- * Чернетки й неіснуючі slug'и віддають 404. Шапка, футер і обгортка — у src/app/(site)/layout.tsx.
+ * Чернетки й неіснуючі slug'и віддають 404; у режимі превʼю чернетку видно (див. _data/works.ts). Шапка, футер і обгортка — у src/app/(site)/layout.tsx.
  *
  * Розкладка: назва, опис і рядок «роль / рік / теги» на всю ширину, під ними обкладинка;
  * текст кейсу вужчою колонкою по центру (від 768 px — 8 колонок із 12), щоб рядки легко читались.
@@ -95,6 +96,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
             alt={work.coverAlt}
             fill
             priority
+            unoptimized={isPreviewAsset(work.cover)}
             sizes="(max-width: 1280px) 100vw, 1280px"
             className="object-cover"
           />

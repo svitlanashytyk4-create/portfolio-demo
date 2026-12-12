@@ -1,6 +1,7 @@
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import React from "react";
+import { isPreviewAsset } from "./preview";
 
 /*
  * Текст кейсу з Keystatic (поле «Case text»): заголовки, абзаци, списки, цитати, картинки.
@@ -16,6 +17,7 @@ function CaseImage({ src, alt, title }: { src: string; alt?: string; title?: str
       title={title}
       width={1600}
       height={1200}
+      unoptimized={isPreviewAsset(src)}
       sizes="(max-width: 768px) 100vw, 768px"
       className="block h-auto w-full border border-line"
     />

@@ -1,7 +1,8 @@
 import { Rule, Star } from "./decor";
 import { Button } from "@/components/Button/Button";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
-import { getPublishedWorks } from "../work/_data/works";
+import { isPreviewAsset } from "../work/_data/preview";
+import { getWorks } from "../work/_data/works";
 
 /*
  * Головна, розділ «Роботи» (#works): перші три опубліковані кейси з Keystatic за полем «Order»
@@ -14,7 +15,7 @@ import { getPublishedWorks } from "../work/_data/works";
 const HOME_WORKS_LIMIT = 3;
 
 export async function HomeWorks() {
-  const works = (await getPublishedWorks()).slice(0, HOME_WORKS_LIMIT);
+  const works = (await getWorks()).slice(0, HOME_WORKS_LIMIT);
   if (works.length === 0) return null;
 
   return (
@@ -44,6 +45,7 @@ export async function HomeWorks() {
               description={work.summary}
               href={`/work/${work.slug}`}
               image={work.cover}
+                  unoptimized={isPreviewAsset(work.cover)}
               imageAlt={work.coverAlt}
             />
           </li>

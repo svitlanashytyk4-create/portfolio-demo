@@ -40,6 +40,8 @@ export default config({
       // Документ по центру, решта полів — збоку.
       entryLayout: "content",
       columns: ["order", "draft"],
+      // Кнопка превʼю в редакторі кейсу: вмикає режим превʼю й відкриває кейс на сайті, навіть чернетку.
+      previewUrl: "/api/preview/start?slug={slug}",
       schema: {
         title: fields.text({
           label: "Title",
