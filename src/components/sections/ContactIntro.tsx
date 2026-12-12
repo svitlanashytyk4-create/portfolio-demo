@@ -1,4 +1,4 @@
-import { Star } from "@/app/_home/decor";
+import { Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /contact, секція 1: заголовок і підзаголовок.

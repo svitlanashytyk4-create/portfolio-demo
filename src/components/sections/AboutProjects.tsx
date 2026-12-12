@@ -1,4 +1,4 @@
-import { Rule, Star } from "@/app/_home/decor";
+import { Rule, Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /about, друга секція: над чим я працювала і що саме робила сама.

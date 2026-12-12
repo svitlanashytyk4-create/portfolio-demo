@@ -4,8 +4,8 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher
 import { Star } from "./_home/decor";
 import { Footer } from "./_home/Footer";
 import { HeaderNav } from "./_home/HeaderNav";
-import { fontVariables } from "./fonts";
-import "./globals.css";
+import { fontVariables } from "../fonts";
+import "../globals.css";
 
 const description =
   "Svitlana, UI/UX designer: interfaces for websites and web products, including admin panels and dashboards.";

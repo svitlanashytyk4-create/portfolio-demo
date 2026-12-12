@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/Button/Button";
-import { IconFile, IconLinkedIn, IconMail, IconWhatsApp } from "@/app/_home/decor";
-import { CONTACT_EMAIL } from "@/app/_home/contact-validation";
+import { IconFile, IconLinkedIn, IconMail, IconWhatsApp } from "@/app/(site)/_home/decor";
+import { CONTACT_EMAIL } from "@/app/(site)/_home/contact-validation";
 
 /*
  * Сторінка /contact, секція 2: канали зв'язку.

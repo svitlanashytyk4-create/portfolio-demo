@@ -44,7 +44,7 @@ const terms = [
 ];
 
 export default function Home() {
-  // Шапка, футер і спільна обгортка сторінки — у src/app/layout.tsx.
+  // Шапка, футер і спільна обгортка сторінки — у src/app/(site)/layout.tsx.
   return (
       <main>
         {/* ---------- Hero ---------- */}

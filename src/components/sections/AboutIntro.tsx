@@ -1,6 +1,6 @@
 import Image from "next/image";
 import aboutPhoto from "@/assets/about-photo.webp";
-import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/_home/decor";
+import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /about, перша секція: хто я, навчання, чесно про досвід і факти.

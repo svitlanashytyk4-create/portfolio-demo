@@ -11,9 +11,14 @@
     "build-storybook": "storybook build -o public/storybook"
   },
   "dependencies": {
+    "@keystar/ui": "^0.10.2",
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
     "next": "16.4.6",
     "react": "19.3.0",
+    "react-aria": "^3.50.0",
     "react-dom": "19.3.0",
+    "react-stately": "^3.48.0",
     "resend": "^6.40.1"
   },
   "devDependencies": {

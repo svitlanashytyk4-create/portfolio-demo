@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Svitlana, UI/UX designer at the start of her career: studied at GoIT, learning and personal projects, and how she uses AI.",
 };
 
-// Сторінка «Про мене». Шапка, футер і обгортка — у src/app/layout.tsx.
+// Сторінка «Про мене». Шапка, футер і обгортка — у src/app/(site)/layout.tsx.
 export default function AboutPage() {
   return (
     <main>

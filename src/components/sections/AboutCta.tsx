@@ -1,5 +1,5 @@
 import { Button } from "@/components/Button/Button";
-import { Star } from "@/app/_home/decor";
+import { Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /about, остання секція: заклик написати.

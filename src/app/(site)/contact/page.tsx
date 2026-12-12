@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Tell Svitlana about your project or just say hi. Replies within one business day.",
 };
 
-// Сторінка «Контакти». Шапка, футер і обгортка — у src/app/layout.tsx (docs/layout.md).
+// Сторінка «Контакти». Шапка, футер і обгортка — у src/app/(site)/layout.tsx (docs/layout.md).
 export default function ContactPage() {
   return (
     <main>

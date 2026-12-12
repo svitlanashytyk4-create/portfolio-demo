@@ -1,5 +1,5 @@
-import { ContactForm } from "@/app/_home/ContactForm";
-import { BranchPair, Rule, Star } from "@/app/_home/decor";
+import { ContactForm } from "@/app/(site)/_home/ContactForm";
+import { BranchPair, Rule, Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /contact, секція 3: та сама форма заявки, що й на головній (#contacts), без змін.

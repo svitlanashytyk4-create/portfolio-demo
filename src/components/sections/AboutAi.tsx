@@ -1,4 +1,4 @@
-import { IconSparkles, Rule, Star } from "@/app/_home/decor";
+import { IconSparkles, Rule, Star } from "@/app/(site)/_home/decor";
 
 /*
  * Сторінка /about, третя секція: як я працюю з AI.

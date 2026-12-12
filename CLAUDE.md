@@ -8,6 +8,7 @@
 - TypeScript
 - Tailwind CSS v4
 - Деплой: Vercel, підключений до GitHub-репозиторію `portfolio-demo`
+- CMS: Keystatic; на живому сайті GitHub-режим, локально — локальний (деталі в розділі «Кейси»)
 
 ## Робота з Git
 
@@ -41,15 +42,34 @@
 
 ## Форма заявки
 
-- Розділ `#contacts` на головній, форма в `src/app/_home/ContactForm.tsx`. Перевірки й тексти (`contactCopy`) спільні для браузера й сервера: `src/app/_home/contact-validation.ts`.
-- Серверна функція (Server Action) `sendContactRequest` у `src/app/_home/contact-actions.ts`: після перевірки полів і пастки для ботів надсилає лист через Resend (`resend.emails.send`). Від «Портфоліо <onboarding@resend.dev>» на адресу зі змінної `CONTACT_TO_EMAIL` (пошта акаунта Resend: з тестовою адресою `onboarding@resend.dev` Resend шле лише на неї), `replyTo` — пошта відвідувача, текст листа простим текстом. Публічна пошта для повідомлення про збій — `CONTACT_EMAIL` у `contact-validation.ts`.
+- Розділ `#contacts` на головній, форма в `src/app/(site)/_home/ContactForm.tsx`. Перевірки й тексти (`contactCopy`) спільні для браузера й сервера: `src/app/(site)/_home/contact-validation.ts`.
+- Серверна функція (Server Action) `sendContactRequest` у `src/app/(site)/_home/contact-actions.ts`: після перевірки полів і пастки для ботів надсилає лист через Resend (`resend.emails.send`). Від «Портфоліо <onboarding@resend.dev>» на адресу зі змінної `CONTACT_TO_EMAIL` (пошта акаунта Resend: з тестовою адресою `onboarding@resend.dev` Resend шле лише на неї), `replyTo` — пошта відвідувача, текст листа простим текстом. Публічна пошта для повідомлення про збій — `CONTACT_EMAIL` у `contact-validation.ts`.
 - Змінні `RESEND_API_KEY` і `CONTACT_TO_EMAIL`: локально в `.env.local`, на сайті — у змінних середовища проєкту на Vercel. Без будь-якої з них форма показує збій. Клієнт Resend створюється всередині серверної функції. Ключ у код не записуємо.
 - Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) — форма лишається з введеним, над нею повідомлення `sendFailed`; сама помилка йде в `console.error` на сервері (термінал dev-сервера, логи Vercel), без ключа.
 - Файли `.env*` не відкриваємо й не читаємо; вони в `.gitignore`.
 
+## Кейси (Keystatic)
+
+- Адмінка: `/keystatic`, інтерфейс англійською. Режим сховища вибирається в `keystatic.config.ts`:
+  - **Живий сайт** (продакшн-збірка, `NODE_ENV=production`) — GitHub-режим, репозиторій `svitlanashytyk4-create/portfolio-demo`. Вхід через GitHub; кожне збереження — коміт одразу в `main` (гілок не створюємо), після нього Vercel передеплоює сайт. Потрібні змінні на Vercel: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (їх дає створення GitHub App з екрана налаштування Keystatic). Без них збірка проходить, а адмінка на сайті показує помилку.
+  - **Локально** (`npm run dev`, http://localhost:3000/keystatic) — локальний режим: зміни пишуться у файли проєкту, у Git їх комітимо як звичайний код.
+  - **GitHub-режим локально** — окремий запуск dev зі змінною `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` (у PowerShell: `$env:NEXT_PUBLIC_KEYSTATIC_GITHUB="1"; npm run dev`), адмінка на http://127.0.0.1:3000/keystatic. Потрібен, щоб створити GitHub App; у `next.config.ts` для цього `allowedDevOrigins: ["127.0.0.1"]`.
+- API-обробник Keystatic створюється при першому запиті, а не під час імпорту, щоб збірка не падала без змінних GitHub-режиму. Вимкнення адмінки в продакшені не додаємо.
+- Конфіг: `keystatic.config.ts` у корені проєкту. Колекція `work` («Work» в адмінці): назва, slug, роль, рік, порядок, теги, короткий опис, обкладинка з alt, текст кейсу (`fields.markdoc`: текст і картинки впереміш), чернетка, картинка для шерингу (OG). Редактор `entryLayout: "content"`: документ по центру, решта полів збоку. У списку кейсів — колонки «Order» і «Draft».
+- Slug — окреме поле (`slugField: "slug"`), вписується вручну: лише латиниця в нижньому регістрі, цифри й дефіс (регулярний вираз у конфігу). Він же ім'я файлу кейсу й частина адреси `/work/<slug>`; у самому файлі його немає.
+- Порядок — обов'язкове ціле число від 1; що номери не повторюються, Keystatic не перевіряє — стежимо самі. Чернетка за замовчуванням вимкнена; кейс з чернеткою на сайті не показуємо.
+- Кейси: `src/content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу під ним).
+- Картинки кейсів (обкладинка, OG, картинки в тексті): `public/images/work/<slug>/`, на сайті `/images/work/<slug>/…`. Теку з slug Keystatic додає сам.
+- Файли адмінки: `src/app/(admin)/keystatic/` (свій кореневий layout і порожня сторінка) і API `src/app/(admin)/api/keystatic/[...params]/route.ts`.
+
+## Структура app
+
+- Два кореневі layout через route groups (теки в дужках на адресу не впливають): сайт — `src/app/(site)/`, адмінка — `src/app/(admin)/`. Спільного `src/app/layout.tsx` немає. Перехід між сайтом і адмінкою — повне перезавантаження сторінки.
+- Нові сторінки сайту клади в `src/app/(site)/`. `globals.css` і `fonts.ts` лишаються в `src/app/` (їх імпортує й Storybook).
+
 ## Правила
 
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. В адмінці їх немає.
 
 ## Посилання
 
