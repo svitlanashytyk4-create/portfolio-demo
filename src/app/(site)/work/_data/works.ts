@@ -49,7 +49,10 @@ export interface Work {
 }
 
 /** Дані для картки кейсу на сторінці /work і на головній. */
-export type WorkSummary = Pick<Work, "slug" | "title" | "summary" | "cover" | "coverAlt" | "draft">;
+export type WorkSummary = Pick<
+  Work,
+  "slug" | "title" | "role" | "year" | "tags" | "summary" | "cover" | "coverAlt" | "draft"
+>;
 
 /* ---------- Превʼю ---------- */
 
@@ -89,6 +92,9 @@ async function loadWorks(reader: Reader, includeDrafts: boolean, remote = false)
     .map(({ slug, entry }) => ({
       slug,
       title: entry.title,
+      role: entry.role,
+      year: entry.year,
+      tags: [...entry.tags],
       summary: entry.summary,
       cover: previewAsset(entry.cover, remote),
       coverAlt: entry.coverAlt,
