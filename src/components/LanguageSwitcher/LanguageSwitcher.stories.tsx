@@ -2,11 +2,13 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const description = `
-Перемикач мови в шапці сайту: EN / UK. Сайт за замовчуванням англійською, українська версія буде на \`/uk\`.
+Перемикач мови в шапці сайту: EN / UK. Сайт за замовчуванням англійською (адреси без префікса), українська версія — на \`/uk\`.
 
 **Параметри (за замовчуванням).**
 - \`current\` — мова поточної сторінки: \`en\` | \`uk\` (обов'язковий).
 - \`available\` — мови, версії якими вже є (\`["en"]\`). Решта показуються вимкненими.
+- \`hrefs\` — адреса для кожної мови, щоб перемикач вів на ту саму сторінку іншою мовою (\`{ en: "/work", uk: "/uk/work" }\`). Без неї — на головну цієї мови (\`/\`, \`/uk\`).
+- \`ariaLabel\` — назва блоку для скрінрідера мовою сторінки (\`Language\`; на сайті українською — «Мова»).
 
 **Стани пункту.**
 - Поточна мова — текст \`ink\` (10,69:1 до \`canvas\`) з підкресленням \`accent\` 2 px, як активний пункт меню; \`aria-current="true"\`.
@@ -19,14 +21,21 @@ const description = `
 **Токени.** Кольори \`ink\`, \`ink-muted\`, \`accent\`, \`accent-ink\`, \`line\`; текст \`text-caption\`; відступи \`gap-2\` (8 px).
 
 **Коли використовувати.** Один раз у шапці кожної сторінки, поруч із меню.
-**Коли ні.** Не став на фон \`sage\`. Коли з'явиться українська версія, передай \`available={["en", "uk"]}\`, а на сторінках \`/uk\` — \`current="uk"\`.
+**Коли ні.** Не став на фон \`sage\`.
+
+На сайті перемикач вставляє \`src/app/(site)/[lang]/_home/HeaderLanguage.tsx\`: обидві мови доступні, \`hrefs\` рахуються з адреси поточної сторінки.
 
 **Як брати в код.**
 \`\`\`tsx
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 
 <LanguageSwitcher current="en" />
-<LanguageSwitcher current="uk" available={["en", "uk"]} />
+<LanguageSwitcher
+  current="uk"
+  available={["en", "uk"]}
+  hrefs={{ en: "/work", uk: "/uk/work" }}
+  ariaLabel="Мова"
+/>
 \`\`\`
 `;
 
@@ -40,6 +49,8 @@ const meta = {
   argTypes: {
     current: { control: "inline-radio", options: ["en", "uk"] },
     available: { control: "check", options: ["en", "uk"] },
+    hrefs: { control: "object" },
+    ariaLabel: { control: "text" },
   },
   args: {
     current: "en",

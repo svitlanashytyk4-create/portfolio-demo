@@ -1,7 +1,7 @@
 import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import keystaticConfig from "../../../../../../keystatic.config";
-import { GITHUB_TOKEN_COOKIE, SLUG_PATTERN, canEditRepo } from "../../../work/_data/preview";
+import { GITHUB_TOKEN_COOKIE, SLUG_PATTERN, canEditRepo } from "../../../[lang]/work/_data/preview";
 
 /*
  * Вхід у превʼю: /api/preview/start?slug=<slug>. Сюди веде кнопка превʼю в адмінці Keystatic

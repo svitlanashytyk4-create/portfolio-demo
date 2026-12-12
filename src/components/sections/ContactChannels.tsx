@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/Button/Button";
-import { IconFile, IconLinkedIn, IconMail, IconWhatsApp } from "@/app/(site)/_home/decor";
-import { CONTACT_EMAIL } from "@/app/(site)/_home/contact-validation";
+import { IconFile, IconLinkedIn, IconMail, IconWhatsApp } from "@/app/(site)/[lang]/_home/decor";
+import { CONTACT_EMAIL } from "@/app/(site)/[lang]/_home/contact-validation";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 /*
  * Сторінка /contact, секція 2: канали зв'язку.
@@ -14,17 +15,23 @@ import { CONTACT_EMAIL } from "@/app/(site)/_home/contact-validation";
  * Розкладка: до 768 px іконки сіткою 2×2, від 768 px — чотири в ряд.
  */
 
-const channels: { label: string; href: string; icon: ReactNode; newTab: boolean }[] = [
-  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: <IconMail />, newTab: false },
-  { label: "WhatsApp", href: "https://wa.me/491754909291", icon: <IconWhatsApp />, newTab: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/svitlana-shytyk-4b85aa236", icon: <IconLinkedIn />, newTab: true },
-  { label: "Resume (PDF)", href: "/resume-svitlana-shytyk.pdf", icon: <IconFile />, newTab: true },
-];
+type Copy = Dictionary["contact"]["channels"];
+
+function channelsFor(t: Copy): { label: string; href: string; icon: ReactNode; newTab: boolean }[] {
+  return [
+    { label: t.email, href: `mailto:${CONTACT_EMAIL}`, icon: <IconMail />, newTab: false },
+    { label: "WhatsApp", href: "https://wa.me/491754909291", icon: <IconWhatsApp />, newTab: true },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/svitlana-shytyk-4b85aa236", icon: <IconLinkedIn />, newTab: true },
+    { label: t.resume, href: "/resume-svitlana-shytyk.pdf", icon: <IconFile />, newTab: true },
+  ];
+}
 
 type CopyState = "idle" | "copied" | "failed";
 
-export function ContactChannels() {
+/** `t` — тексти секції мовою сторінки, `newTab` — пояснення «відкривається в новій вкладці». */
+export function ContactChannels({ t, newTab }: { t: Copy; newTab: string }) {
   const [copy, setCopy] = useState<CopyState>("idle");
+  const channels = channelsFor(t);
 
   // Через 3 секунди кнопка повертає звичайний текст.
   useEffect(() => {
@@ -49,7 +56,7 @@ export function ContactChannels() {
       className="mt-8 border border-line bg-surface p-6 md:p-8"
     >
       <h2 id="contact-channels-title" className="text-caption uppercase">
-        Ways to reach me
+        {t.title}
       </h2>
 
       <ul className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -65,7 +72,7 @@ export function ContactChannels() {
               </span>
               <span className="text-body text-ink underline-offset-4 group-hover:underline">
                 {channel.label}
-                {channel.newTab && <span className="sr-only"> (opens in a new tab)</span>}
+                {channel.newTab && <span className="sr-only"> {newTab}</span>}
               </span>
             </a>
           </li>
@@ -73,18 +80,18 @@ export function ContactChannels() {
       </ul>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-line pt-6 text-center">
-        <span className="text-body text-ink-muted">Or copy my email:</span>
+        <span className="text-body text-ink-muted">{t.copyLabel}</span>
         <span className="text-body text-ink">{CONTACT_EMAIL}</span>
         <Button variant="secondary" onClick={copyEmail}>
-          {copy === "copied" ? "Copied" : "Copy"}
+          {copy === "copied" ? t.copied : t.copy}
         </Button>
         <p role="status" className="sr-only">
-          {copy === "copied" && "Email address copied to the clipboard."}
-          {copy === "failed" && "Couldn't copy. Select the email address instead."}
+          {copy === "copied" && t.copiedStatus}
+          {copy === "failed" && t.failedStatus}
         </p>
       </div>
       {copy === "failed" && (
-        <p className="mt-2 text-center text-caption text-danger">Couldn&apos;t copy. Select the address instead.</p>
+        <p className="mt-2 text-center text-caption text-danger">{t.failed}</p>
       )}
     </section>
   );

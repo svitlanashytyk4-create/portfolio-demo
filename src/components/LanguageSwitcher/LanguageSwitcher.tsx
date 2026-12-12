@@ -5,7 +5,7 @@ interface LanguageOption {
   short: string;
   /** Повна назва мови її ж мовою: для скрінрідера й підказки. */
   name: string;
-  /** Адреса версії сайту цією мовою. */
+  /** Адреса версії сайту цією мовою за замовчуванням (головна). */
   href: string;
   /** Пояснення, чому версія недоступна. Мовою цієї версії. */
   soon: string;
@@ -24,6 +24,13 @@ export interface LanguageSwitcherProps {
    * «скоро» й нікуди не ведуть. Поки є лише англійська.
    */
   available?: Language[];
+  /**
+   * Адреси версій поточної сторінки, наприклад `{ en: "/work", uk: "/uk/work" }`,
+   * щоб перемикач вів на ту саму сторінку іншою мовою. Без них — на головну цієї мови.
+   */
+  hrefs?: Partial<Record<Language, string>>;
+  /** Назва перемикача для скрінрідера, мовою сторінки. */
+  ariaLabel?: string;
 }
 
 const itemBase =
@@ -33,14 +40,15 @@ const itemBase =
  * Перемикач мови в шапці: EN / UK. Поточна мова підкреслена `accent`, інша — посилання
  * на її версію. Мова, версії якої ще немає, вимкнена й підписана «скоро».
  */
-export function LanguageSwitcher({ current, available = ["en"] }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ current, available = ["en"], hrefs = {}, ariaLabel = "Language" }: LanguageSwitcherProps) {
   const languages = Object.keys(options) as Language[];
 
   return (
-    <nav aria-label="Language">
+    <nav aria-label={ariaLabel}>
       <ul className="flex items-center gap-2">
         {languages.map((language, index) => {
           const option = options[language];
+          const href = hrefs[language] ?? option.href;
           const isCurrent = language === current;
           const isAvailable = available.includes(language);
 
@@ -53,7 +61,7 @@ export function LanguageSwitcher({ current, available = ["en"] }: LanguageSwitch
               )}
               {isCurrent ? (
                 <a
-                  href={option.href}
+                  href={href}
                   lang={language}
                   aria-current="true"
                   aria-label={option.name}
@@ -63,7 +71,7 @@ export function LanguageSwitcher({ current, available = ["en"] }: LanguageSwitch
                 </a>
               ) : isAvailable ? (
                 <a
-                  href={option.href}
+                  href={href}
                   lang={language}
                   hrefLang={language}
                   aria-label={option.name}

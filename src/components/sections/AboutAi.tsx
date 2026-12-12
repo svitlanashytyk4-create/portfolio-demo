@@ -1,4 +1,7 @@
-import { IconSparkles, Rule, Star } from "@/app/(site)/_home/decor";
+import { IconSparkles, Rule, Star } from "@/app/(site)/[lang]/_home/decor";
+import { Accent } from "@/i18n/Accent";
+import { getDictionary } from "@/i18n/server";
+
 
 /*
  * Сторінка /about, третя секція: як я працюю з AI.
@@ -7,32 +10,28 @@ import { IconSparkles, Rule, Star } from "@/app/(site)/_home/decor";
  * Розкладка: до 768 px дві колонки одна під одною, від 768 px — поруч.
  */
 
-const aiHelps = ["Ideas for page blocks", "Page layout variants", "Colour palette options"];
-const iDecide = ["Structure and user flow", "The final visual design", "Every detail that goes to developers"];
-
-export function AboutAi() {
+export async function AboutAi() {
+  const { ai } = (await getDictionary()).about;
   return (
     <section aria-labelledby="about-ai-title" className="mt-section">
       <div className="flex items-center gap-2">
         <Rule width={81} strokeWidth={2} />
         <Star />
-        <span className="ml-4 text-caption uppercase">AI in my process</span>
+        <span className="ml-4 text-caption uppercase">{ai.label}</span>
       </div>
       <h2 id="about-ai-title" className="mt-4 text-display-sm">
-        AI suggests, <span className="text-accent-ink">I decide</span>
+        <Accent text={ai.title} />
       </h2>
-      <p className="mt-3 text-body text-ink-muted">
-        AI helps me explore options faster. The decisions and the final design are mine.
-      </p>
+      <p className="mt-3 text-body text-ink-muted">{ai.text}</p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-4 bg-sage p-8 text-canvas">
           <div className="flex items-center gap-3">
             <IconSparkles />
-            <h3 className="text-heading">AI helps me with</h3>
+            <h3 className="text-heading">{ai.helpsTitle}</h3>
           </div>
           <ul className="flex flex-col gap-2 text-body">
-            {aiHelps.map((item) => (
+            {ai.helps.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
@@ -40,10 +39,10 @@ export function AboutAi() {
         <div className="flex flex-col gap-4 border border-line bg-surface p-8">
           <div className="flex items-center gap-3">
             <Star />
-            <h3 className="text-heading">I decide on</h3>
+            <h3 className="text-heading">{ai.decideTitle}</h3>
           </div>
           <ul className="flex flex-col gap-2 text-body">
-            {iDecide.map((item) => (
+            {ai.decide.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>

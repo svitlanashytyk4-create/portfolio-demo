@@ -5,6 +5,8 @@ export const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin", "cyrillic"],
   weight: ["300", "400", "500", "600", "700"],
+  // Курсив — для рукописних рядків української версії (у Allura немає кирилиці, див. globals.css).
+  style: ["normal", "italic"],
 });
 
 /**

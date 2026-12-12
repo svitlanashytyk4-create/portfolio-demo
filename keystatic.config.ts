@@ -111,6 +111,41 @@ export default config({
           description: "Task, process, solution, result. Add pictures between paragraphs.",
           options: { image: workImages },
         }),
+        // Українська версія кейсу для /uk/work/<slug>. Порожнє поле — на українській сторінці буде англійський текст.
+        // Текст кейсу українською зберігається окремим файлом: src/content/work/<slug>/uk/content.mdoc.
+        uk: fields.object(
+          {
+            title: fields.text({
+              label: "Title (Ukrainian)",
+              description: "Назва кейсу українською, наприклад «Clinic360 — адмінпанель медичного центру».",
+            }),
+            role: fields.text({ label: "Role (Ukrainian)", description: "Роль українською, наприклад UI/UX-дизайнерка." }),
+            tags: fields.array(fields.text({ label: "Tag", validation: { isRequired: true } }), {
+              label: "Tags (Ukrainian)",
+              description: "Теги українською, у тому самому порядку, що й англійські.",
+              itemLabel: (props) => props.value || "New tag",
+            }),
+            summary: fields.text({
+              label: "Short description (Ukrainian)",
+              description: "Одне-два речення українською. Показується на картці й у пошуку.",
+              multiline: true,
+              validation: { length: { max: 200 } },
+            }),
+            coverAlt: fields.text({
+              label: "Cover description (Ukrainian)",
+              description: "Що на обкладинці, українською: для скрінрідера.",
+            }),
+            content: fields.markdoc({
+              label: "Case text (Ukrainian)",
+              description: "Текст кейсу українською. Картинки можна брати ті самі.",
+              options: { image: workImages },
+            }),
+          },
+          {
+            label: "Ukrainian version",
+            description: "Тексти для української версії сайту. Що не заповнено — показується англійською.",
+          },
+        ),
         draft: fields.checkbox({
           label: "Draft",
           description: "While this is ticked, the case is hidden on the site.",

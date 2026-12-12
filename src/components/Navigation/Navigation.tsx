@@ -12,6 +12,10 @@ export interface NavigationProps {
   activeHref?: string;
   /** Назва меню для скрінрідера. */
   ariaLabel?: string;
+  /** Текст кнопки, що відкриває меню на вузькому екрані. Мовою сторінки. */
+  menuLabel?: string;
+  /** Текст тієї ж кнопки, коли меню відкрите. Мовою сторінки. */
+  closeLabel?: string;
 }
 
 const linkBase =
@@ -34,10 +38,16 @@ function MenuIcon({ open }: { open: boolean }) {
 
 /**
  * Головне меню сайту. На широкому екрані пункти в рядок, на вузькому
- * (до 768 px) — кнопка «Menu», яка відкриває список поверх контенту.
+ * (до 768 px) — кнопка «Menu» (текст у `menuLabel` / `closeLabel`), яка відкриває список поверх контенту.
  * Відкритий список закривається клавішею Escape, кліком поза ним або вибором пункту.
  */
-export function Navigation({ items = defaultNavItems, activeHref, ariaLabel = "Main" }: NavigationProps) {
+export function Navigation({
+  items = defaultNavItems,
+  activeHref,
+  ariaLabel = "Main",
+  menuLabel = "Menu",
+  closeLabel = "Close",
+}: NavigationProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLElement>(null);
@@ -100,7 +110,7 @@ export function Navigation({ items = defaultNavItems, activeHref, ariaLabel = "M
           }
         >
           <MenuIcon open={open} />
-          {open ? "Close" : "Menu"}
+          {open ? closeLabel : menuLabel}
         </button>
 
         <ul

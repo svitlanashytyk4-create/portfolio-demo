@@ -1,6 +1,9 @@
 import Image from "next/image";
 import aboutPhoto from "@/assets/about-photo.webp";
-import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/(site)/_home/decor";
+import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/(site)/[lang]/_home/decor";
+import { Accent } from "@/i18n/Accent";
+import { getDictionary } from "@/i18n/server";
+
 
 /*
  * Сторінка /about, перша секція: хто я, навчання, чесно про досвід і факти.
@@ -10,36 +13,30 @@ import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/(site)/_ho
  * від 768 px текст (7 колонок із 12) і фото (5 колонок) поруч, факти рядком під ними.
  */
 
-const facts = [
-  { icon: <IconFolder />, value: "3", label: "learning and personal projects" },
-  { icon: <IconLayers />, value: "2", label: "projects at a time, max" },
-];
+const factIcons = [<IconFolder key="f" />, <IconLayers key="l" />];
 
-export function AboutIntro() {
+export async function AboutIntro() {
+  const t = await getDictionary();
+  const { intro } = t.about;
+  // Факти ті самі, що на головній.
+  const facts = t.home.facts.map((fact, i) => ({ ...fact, icon: factIcons[i] }));
   return (
     <section aria-labelledby="about-page-title" className="mt-section grid items-center gap-8 md:grid-cols-12">
       {/* isolate: гілочки з -z-10 лягають за текст, але над фоном сторінки. */}
       <div className="relative isolate flex flex-col md:col-span-7">
         {/* Дві гілочки тонкою лінією як ледь помітний фон за текстом (прозорість 20 %), у правому нижньому куті колонки. */}
         <BranchPair className="absolute bottom-0 right-0 -z-10 w-1/2 opacity-20 sm:w-1/3 md:w-2/5" />
-        <p className="font-script text-script-sm text-accent-ink lg:text-script">Nice to meet you</p>
+        <p className="font-script text-script-sm text-accent-ink lg:text-script">{intro.script}</p>
         <div className="flex items-center gap-2">
           <Rule width={81} strokeWidth={2} />
           <Star />
-          <span className="ml-4 text-caption uppercase">About me</span>
+          <span className="ml-4 text-caption uppercase">{intro.label}</span>
         </div>
         <h1 id="about-page-title" className="mt-4 text-display-sm md:text-display">
-          I&apos;m <span className="text-accent-ink">Svitlana</span>
+          <Accent text={intro.title} />
         </h1>
-        <p className="mt-3 text-lead">
-          A UI/UX designer at the start of my career. I design interfaces for websites and web products, including
-          admin panels and dashboards.
-        </p>
-        <p className="mt-6 text-body text-ink-muted">
-          I studied UI/UX design at GoIT. My work so far is learning and personal projects: I don&apos;t have
-          commercial experience yet, and I&apos;d rather say that upfront. Below is what I worked on and what exactly I
-          did myself.
-        </p>
+        <p className="mt-3 text-lead">{intro.lead}</p>
+        <p className="mt-6 text-body text-ink-muted">{intro.text}</p>
       </div>
 
       {/* Фото в рамці `sage`, як у розділі «Про мене» на головній. */}
@@ -48,7 +45,7 @@ export function AboutIntro() {
           <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
             <Image
               src={aboutPhoto}
-              alt="Svitlana, UI/UX designer"
+              alt={t.common.portraitAlt}
               priority
               sizes="(max-width: 768px) 90vw, 40vw"
               className="aspect-portrait w-full object-cover object-top"

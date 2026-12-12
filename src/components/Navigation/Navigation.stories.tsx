@@ -8,6 +8,10 @@ const description = `
 - \`items\` — пункти меню, масив \`{ label, href }\` (п'ять розділів сайту).
 - \`activeHref\` — \`href\` поточного пункту; він стає активним і отримує \`aria-current="page"\` (немає).
 - \`ariaLabel\` — назва меню для скрінрідера (\`Main\`).
+- \`menuLabel\` — текст кнопки на вузькому екрані (\`Menu\`).
+- \`closeLabel\` — назва кнопки для скрінрідера, коли список відкритий (\`Close\`).
+
+Усі тексти передаються мовою сторінки. На сайті меню вставляє \`src/app/(site)/[lang]/_home/HeaderNav.tsx\`; пункти й адреси для кожної мови — у \`src/app/(site)/[lang]/_home/nav.ts\` (українською: Головна, Про мене, Послуги, Роботи, Контакти; адреси з \`/uk\`).
 
 **Варіанти.**
 - Широкий екран (від 768 px) — пункти в рядок без переносу, з проміжком 24 px (від 1024 px — 32 px).
@@ -52,6 +56,8 @@ const meta = {
     },
     items: { control: false },
     ariaLabel: { control: "text" },
+    menuLabel: { control: "text" },
+    closeLabel: { control: "text" },
   },
   args: {
     activeHref: "/#home",

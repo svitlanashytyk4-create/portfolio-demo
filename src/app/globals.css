@@ -127,3 +127,16 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/*
+ * У Allura (font-script) немає кирилиці. В українській версії (<html lang="uk">) рукописні рядки
+ * набираються курсивом Cormorant. Розмір лишається з токена (text-script / text-script-sm), а
+ * font-size-adjust зменшує курсив до висоти малих літер Allura, щоб рядок не виглядав завеликим.
+ */
+@layer utilities {
+  :lang(uk) .font-script {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size-adjust: 0.32;
+  }
+}

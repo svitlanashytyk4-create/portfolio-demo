@@ -1,5 +1,5 @@
 import { cookies, draftMode } from "next/headers";
-import { GITHUB_REPO, GITHUB_TOKEN_COOKIE } from "../../../../work/_data/preview";
+import { GITHUB_REPO, GITHUB_TOKEN_COOKIE } from "../../../../[lang]/work/_data/preview";
 
 /*
  * Картинки кейсів у превʼю: /api/preview/asset/images/work/<slug>/<файл>.
