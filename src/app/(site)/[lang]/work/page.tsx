@@ -181,7 +181,7 @@ function WorkRow({
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className={`group block border border-line p-3 lg:col-span-7 ${mirrored ? "lg:order-2" : ""}`}
+        className={`group block border border-line p-3 transition duration-200 ease-out hover:border-ink-muted active:border-ink motion-safe:active:scale-99 lg:col-span-7 ${mirrored ? "lg:order-2" : ""}`}
       >
         <div data-reveal="photo" className="relative aspect-cover w-full overflow-hidden bg-surface">
           <div data-parallax="" className="absolute inset-0">
@@ -191,7 +191,7 @@ function WorkRow({
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
               unoptimized={isPreviewAsset(work.cover)}
-              className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+              className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
             />
           </div>
         </div>

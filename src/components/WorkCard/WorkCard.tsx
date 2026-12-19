@@ -31,8 +31,9 @@ export function WorkCard({ title, description, href, image, imageAlt, unoptimize
       href={href}
       className={
         "group flex flex-col overflow-hidden rounded-card border border-line bg-surface text-ink " +
-        "transition-colors hover:border-ink-muted " +
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        "transition duration-200 ease-out hover:border-ink-muted focus-visible:border-ink-muted " +
+        "active:border-ink motion-safe:active:scale-99 " +
+        "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ink forced-colors:not-focus-visible:outline-none"
       }
     >
       {/* fill: розмір файлу за шляхом невідомий, тому картинка заповнює рамку aspect-cover. */}
@@ -45,12 +46,12 @@ export function WorkCard({ title, description, href, image, imageAlt, unoptimize
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
             unoptimized={unoptimized}
-            className="object-cover"
+            className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
           />
         </div>
       </div>
       <div className="flex flex-col gap-2 p-6">
-        <h3 className="text-heading group-hover:underline">{title}</h3>
+        <h3 className="text-heading underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out group-hover:decoration-ink group-focus-visible:decoration-ink">{title}</h3>
         <p className="text-body text-ink-muted">{description}</p>
       </div>
     </a>

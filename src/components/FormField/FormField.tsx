@@ -62,17 +62,19 @@ function ErrorIcon() {
 
 const inputBase =
   "w-full rounded-control border bg-surface px-4 py-3 font-serif text-body text-ink placeholder:text-ink-muted " +
-  "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "transition-colors duration-200 ease-out " +
+  // Прозорий контур проступає плавно; у режимі високого контрасту без фокуса його прибираємо.
+  "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ink forced-colors:not-focus-visible:outline-none";
 
 const inputState = {
-  default: "border-ink-muted hover:border-ink focus-visible:border-ink",
-  error: "border-danger",
+  default: "border-ink-muted hover:border-ink focus-visible:border-ink focus-visible:bg-canvas active:border-ink active:bg-canvas",
+  error: "border-danger hover:bg-canvas focus-visible:bg-canvas active:bg-canvas",
   disabled: "cursor-not-allowed border-line text-ink-muted",
 };
 
 /**
  * Текстове поле з підписом над ним: однорядкове або багаторядкове (`multiline`).
- * Стани: звичайний, наведення, фокус, заповнене, помилка (межа, іконка й текст
+ * Стани: звичайний, наведення, натискання, фокус, заповнене, помилка (межа, іконка й текст
  * `danger`) і вимкнене.
  */
 export function FormField({
