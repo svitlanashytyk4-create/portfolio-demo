@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/animations/PageTransition";
 import { ScrollReveal } from "@/animations/ScrollReveal";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
@@ -19,12 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage() {
   const t = await getDictionary();
   return (
-    <main>
+    <PageTransition>
       <ScrollReveal>
       <ContactIntro />
       <ContactChannels t={t.contact.channels} newTab={t.common.newTab} />
       <ContactFormSection />
       </ScrollReveal>
-    </main>
+    </PageTransition>
   );
 }

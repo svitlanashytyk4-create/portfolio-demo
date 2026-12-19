@@ -29,6 +29,7 @@ import { Accent } from "@/i18n/Accent";
 import { alternatesFor } from "@/i18n/metadata";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { HeroReveal } from "@/animations/HeroReveal";
+import { PageTransition } from "@/animations/PageTransition";
 import { ScrollReveal } from "@/animations/ScrollReveal";
 
 // Іконки до текстів із файлів мов (src/i18n/dictionaries): у тому самому порядку.
@@ -55,7 +56,7 @@ export default async function Home() {
   const facts = t.home.facts.map((fact, i) => ({ ...fact, icon: factIcons[i] }));
 
   return (
-      <main>
+      <PageTransition>
         {/* Вміст нижче першого екрана з'являється при скролі (data-reveal, src/animations/ScrollReveal.tsx). */}
         <ScrollReveal>
         {/* ---------- Hero: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
@@ -309,6 +310,6 @@ export default async function Home() {
           </div>
         </section>
         </ScrollReveal>
-      </main>
+      </PageTransition>
   );
 }

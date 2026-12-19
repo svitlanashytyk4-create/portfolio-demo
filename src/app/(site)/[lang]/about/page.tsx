@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/animations/PageTransition";
 import { ScrollReveal } from "@/animations/ScrollReveal";
 import { AboutAi } from "@/components/sections/AboutAi";
 import { AboutCta } from "@/components/sections/AboutCta";
@@ -19,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 // Сторінка «Про мене». Шапка, футер і обгортка — у src/app/(site)/[lang]/layout.tsx.
 export default function AboutPage() {
   return (
-    <main>
+    <PageTransition>
       <ScrollReveal>
       <AboutIntro />
       <AboutProjects />
       <AboutAi />
       <AboutCta />
       </ScrollReveal>
-    </main>
+    </PageTransition>
   );
 }

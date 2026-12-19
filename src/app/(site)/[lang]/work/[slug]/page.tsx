@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Rule, Star } from "@/app/(site)/[lang]/_home/decor";
 import { HeroReveal } from "@/animations/HeroReveal";
+import { PageTransition } from "@/animations/PageTransition";
 import { ScrollReveal } from "@/animations/ScrollReveal";
 import { Button } from "@/components/Button/Button";
 import { CaseContent } from "../_data/CaseContent";
@@ -69,7 +70,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
   ].filter((item) => item.value);
 
   return (
-    <main>
+    <PageTransition>
       {/* Вміст нижче першого екрана з'являється при скролі (data-reveal, src/animations/ScrollReveal.tsx). */}
       <ScrollReveal>
       {/* Перший екран (data-hero) з'являється по черзі: src/animations/HeroReveal.tsx. */}
@@ -143,6 +144,6 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
         </div>
       </section>
       </ScrollReveal>
-    </main>
+    </PageTransition>
   );
 }

@@ -174,3 +174,34 @@
     visibility: visible;
   }
 }
+
+/*
+ * Перехід між сторінками: легке перетікання (crossfade). Правило @view-transition вмикає його для звичайних
+ * посилань <a> з перезавантаженням, а для <Link> — компонент src/animations/PageTransition.tsx.
+ * Діє, лише коли обидві сторінки мають це правило: адмінка /keystatic цих стилів не підключає, тож її не зачіпає.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition {
+  /* Поки сторінки перетікають, клікати вже можна. */
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

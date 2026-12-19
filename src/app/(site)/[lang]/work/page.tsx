@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Rule, Star } from "@/app/(site)/[lang]/_home/decor";
 import { HeroReveal } from "@/animations/HeroReveal";
+import { PageTransition } from "@/animations/PageTransition";
 import { ScrollReveal } from "@/animations/ScrollReveal";
 import { Button } from "@/components/Button/Button";
 import { isPreviewAsset } from "./_data/preview";
@@ -56,7 +57,7 @@ export default async function WorksPage() {
   const works = await getWorks(locale);
 
   return (
-    <main>
+    <PageTransition>
       {/* Вміст нижче першого екрана з'являється при скролі (data-reveal, src/animations/ScrollReveal.tsx). */}
       <ScrollReveal>
       {/* ---------- Вступ: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
@@ -148,7 +149,7 @@ export default async function WorksPage() {
         </Button>
       </section>
       </ScrollReveal>
-    </main>
+    </PageTransition>
   );
 }
 
