@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { CursorStar } from "@/animations/CursorStar";
 import { Star } from "./_home/decor";
 import { Footer } from "./_home/Footer";
 import { HeaderLanguage } from "./_home/HeaderLanguage";
@@ -86,6 +87,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Suspense fallback={null}>
           <PreviewBanner />
         </Suspense>
+
+        {/* Зірочка, що пливе за курсором миші. */}
+        <CursorStar />
       </body>
     </html>
   );
