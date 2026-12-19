@@ -5,6 +5,7 @@ import { AboutAi } from "@/components/sections/AboutAi";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { AboutProjects } from "@/components/sections/AboutProjects";
+import { AboutTools } from "@/components/sections/AboutTools";
 import { alternatesFor } from "@/i18n/metadata";
 import { getDictionary, getLocale } from "@/i18n/server";
 
@@ -24,6 +25,7 @@ export default function AboutPage() {
       <ScrollReveal>
       <AboutIntro />
       <AboutProjects />
+      <AboutTools />
       <AboutAi />
       <AboutCta />
       </ScrollReveal>
