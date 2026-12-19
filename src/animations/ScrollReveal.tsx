@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from "./gsap";
+import { MOTION_OK, MOTION_REDUCED, ScrollTrigger, SplitText, gsap, useGSAP } from "./gsap";
 
 /*
  * Поява вмісту при скролі. Обгортає вміст сторінки (сама без розмітки, display: contents)
@@ -22,6 +22,8 @@ import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from "./gsap";
  * Кожен елемент з'являється один раз. Що вже показано, лишається видимим і після повернення на сторінку;
  * що проскочили (якір, відновлена позиція скролу, фокус з клавіатури), показуємо одразу.
  * Елементи сховані з першого кадру стилем у globals.css, із тими самими запобіжниками, що й HeroReveal.
+ *
+ * Якщо рух у системі вимкнено, елементи всіх видів лише проявляються з прозорості, а фото не рухаються за скролом.
  */
 
 /** Верх елемента має піднятися вище цієї частини висоти екрана. */
@@ -58,7 +60,12 @@ function kindOf(el: HTMLElement): Kind {
   return el.tagName === "LI" ? "item" : "text";
 }
 
-function animate(el: HTMLElement, delay: number) {
+function animate(el: HTMLElement, delay: number, reduced: boolean) {
+  if (reduced) {
+    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, delay, duration: 0.6, ease: "power1.out", clearProps: "opacity" });
+    return;
+  }
+
   gsap.set(el, { opacity: 1 });
   const base = { delay, ease: "power3.out" };
   const wipe = (target: Element, from: string) =>
@@ -113,14 +120,16 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, (context) => {
+      mm.add({ motion: MOTION_OK, reduced: MOTION_REDUCED }, (context) => {
+        const reduced = Boolean(context.conditions?.reduced);
         const container = root.current;
         if (!container) return;
         /** Вкладений ScrollReveal відповідає за своє сам. */
         const own = (el: Element) => el.closest("[data-reveal-root]") === container;
 
         // ---------- Фото рухаються за скролом ----------
-        for (const photo of gsap.utils.toArray<HTMLElement>("[data-parallax]", container).filter(own)) {
+        const photos = reduced ? [] : gsap.utils.toArray<HTMLElement>("[data-parallax]", container).filter(own);
+        for (const photo of photos) {
           gsap.fromTo(
             photo,
             { yPercent: -PARALLAX_SHIFT, scale: PARALLAX_SCALE },
@@ -190,18 +199,18 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
               if (!card) {
                 // Те, що стоїть після карток (кнопка «всі роботи»), чекає на останню з них.
                 const afterCards = cardsBefore ? lastCard + CARD_STEP - now : 0;
-                animate(el, Math.max(heroDelay + i++ * step, afterCards));
+                animate(el, Math.max(heroDelay + i++ * step, afterCards), reduced);
               } else if (el === card) {
                 // Не раніше, ніж через CARD_STEP після попередньої картки, навіть якщо та вийшла минулим кроком скролу.
                 lastCard = Math.max(now + heroDelay + i * step, lastCard + CARD_STEP);
                 cardStart.set(card, lastCard);
                 cardsBefore = true;
-                animate(el, lastCard - now);
+                animate(el, lastCard - now, reduced);
               } else {
                 const n = inner.get(card) ?? 0;
                 inner.set(card, n + 1);
                 const afterCard = (cardStart.get(card) ?? -Infinity) + CARD_INNER - now;
-                animate(el, Math.max(afterCard, 0) + n * STEP);
+                animate(el, Math.max(afterCard, 0) + n * STEP, reduced);
               }
             }
           });

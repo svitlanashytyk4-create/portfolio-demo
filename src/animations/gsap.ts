@@ -11,8 +11,9 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-// Умови для gsap.matchMedia(): анімуємо лише тим, хто не вимкнув рух у системі
-// (так само, як `motion-safe:` у Tailwind).
+// Умови для gsap.matchMedia(). MOTION_OK — звичайний рух (як `motion-safe:` у Tailwind).
+// MOTION_REDUCED — рух у системі вимкнено: лише плавне проявлення (opacity), без зсувів,
+// масштабування, розкриття фото й паралаксу.
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 export const MOTION_REDUCED = "(prefers-reduced-motion: reduce)";
 

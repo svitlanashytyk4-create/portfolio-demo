@@ -98,7 +98,7 @@ export default async function WorksPage() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="ml-auto text-accent-ink transition-transform group-hover:translate-y-1"
+                      className="ml-auto text-accent-ink transition-transform motion-safe:group-hover:translate-y-1"
                     >
                       ↓
                     </span>

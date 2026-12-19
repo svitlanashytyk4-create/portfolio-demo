@@ -145,16 +145,14 @@
  * Поява першого екрана (src/animations/HeroReveal.tsx) і вмісту при скролі (ScrollReveal.tsx).
  * Елементи data-hero й data-reveal сховані з першого кадру,
  * щоб до старту GSAP вони не мигнули й не зникли знову; GSAP показує їх по черзі.
- * Коли рух у системі вимкнено, нічого не ховаємо. Запобіжник: якщо скрипт так і не запустився,
+ * Коли рух у системі вимкнено, GSAP показує їх лише з прозорості, без зсувів. Запобіжник: якщо скрипт так і не запустився,
  * через 2,5 с елементи з'являються самі. Без JavaScript їх одразу показує <noscript> у layout.
  */
 @layer base {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-hero]:not([data-shown]),
-    [data-reveal-root] [data-reveal]:not([data-shown]) {
-      visibility: hidden;
-      animation: hero-failsafe 0s 2.5s forwards;
-    }
+  [data-hero]:not([data-shown]),
+  [data-reveal-root] [data-reveal]:not([data-shown]) {
+    visibility: hidden;
+    animation: hero-failsafe 0s 2.5s forwards;
   }
 }
 
@@ -179,11 +177,10 @@
  * Перехід між сторінками: легке перетікання (crossfade). Правило @view-transition вмикає його для звичайних
  * посилань <a> з перезавантаженням, а для <Link> — компонент src/animations/PageTransition.tsx.
  * Діє, лише коли обидві сторінки мають це правило: адмінка /keystatic цих стилів не підключає, тож її не зачіпає.
+ * Працює й тоді, коли рух у системі вимкнено: змінюється лише прозорість.
  */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+@view-transition {
+  navigation: auto;
 }
 
 ::view-transition {
@@ -198,10 +195,9 @@
   animation-timing-function: ease-out;
 }
 
+/* Рух вимкнено: блоки не змінюють місця й розміру, лишається тільки зміна прозорості. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-group(*) {
     animation: none !important;
   }
 }
