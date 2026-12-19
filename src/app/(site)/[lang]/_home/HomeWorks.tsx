@@ -45,7 +45,7 @@ export async function HomeWorks() {
 
       <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {works.map((work) => (
-          <li key={work.slug} data-reveal="item" className="grid">
+          <li key={work.slug} data-reveal="card" className="grid">
             <WorkCard
               title={work.title}
               description={work.summary}

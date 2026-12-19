@@ -13,7 +13,8 @@ import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from "./gsap";
  *   drop  — вертикальна лінія, малюється згори вниз;
  *   text  — абзац, кнопка: невеликий підйом з прозорості;
  *   item  — рядок списку, картка, поле форми: помітний підйом, сусідні по черзі;
- *   photo — фото, розкривається згори вниз.
+ *   photo — фото, розкривається згори вниз;
+ *   card  — картка кейсу: картки виходять строго одна за одною, вміст картки — слідом за нею.
  *
  * data-parallax — обгортка фото в рамці з overflow-hidden: фото повільно рухається, поки гортаєш.
  * data-reveal-prose — текст, розмітки якого ми не контролюємо (кейс із Keystatic): види добираються за тегами.
@@ -28,13 +29,16 @@ const ENTER = 0.85;
 /** Крок між сусідніми елементами й межа на всю групу, с. */
 const STEP = 0.1;
 const MAX_SPREAD = 0.6;
+/** Черга карток кейсів: пауза між сусідніми картками й між карткою та її вмістом, с. */
+const CARD_STEP = 0.3;
+const CARD_INNER = 0.15;
 /** Те, що видно під першим екраном одразу, чекає, поки почнеться його вихід, с. */
 const AFTER_HERO = 0.6;
 /** Запас фото (масштаб) і зсув в один бік, % висоти. Зсув не більший за половину запасу; більший запас зрізає краї скриншотів. */
 const PARALLAX_SCALE = 1.08;
 const PARALLAX_SHIFT = 3.8;
 
-type Kind = "title" | "mark" | "line" | "drop" | "text" | "item" | "photo";
+type Kind = "title" | "mark" | "line" | "drop" | "text" | "item" | "photo" | "card";
 
 /** Що вже сховано в очікуванні скролу і що вже показано. Живуть, поки живе сам елемент сторінки. */
 const armed = new WeakSet<Element>();
@@ -96,7 +100,7 @@ function animate(el: HTMLElement, delay: number) {
       gsap.from(el, {
         ...base,
         opacity: 0,
-        y: kindOf(el) === "item" ? 48 : 28,
+        y: { item: 48, card: 64 }[kindOf(el) as string] ?? 28,
         duration: 0.7,
         clearProps: "opacity,transform",
       });
@@ -158,6 +162,10 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         let alive = true;
         let heroDelay = container.querySelector("[data-hero]:not([data-shown])") ? AFTER_HERO : 0;
 
+        /** Коли стартувала (чи стартує) кожна картка й остання з них, за годинником GSAP. */
+        const cardStart = new Map<Element, number>();
+        let lastCard = -Infinity;
+
         const reveal = (elements: Iterable<Element>, instantly = false) => {
           if (!alive) return;
           const fresh = all.filter((el) => waiting.has(el) && new Set(elements).has(el));
@@ -170,8 +178,32 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
             const passed = fresh.filter((el) => instantly || el.getBoundingClientRect().bottom < 0);
             const visible = fresh.filter((el) => !passed.includes(el));
             if (passed.length) gsap.set(passed, { opacity: 1 });
-            const step = Math.min(STEP, MAX_SPREAD / Math.max(visible.length - 1, 1));
-            visible.forEach((el, i) => animate(el, heroDelay + i * step));
+            const now = gsap.ticker.time;
+            const cardOf = (el: HTMLElement) => el.closest("[data-reveal='card']");
+            const loose = visible.filter((el) => !cardOf(el)).length;
+            const step = Math.min(STEP, MAX_SPREAD / Math.max(loose - 1, 1));
+            const inner = new Map<Element, number>();
+            let i = 0;
+            let cardsBefore = false;
+            for (const el of visible) {
+              const card = cardOf(el);
+              if (!card) {
+                // Те, що стоїть після карток (кнопка «всі роботи»), чекає на останню з них.
+                const afterCards = cardsBefore ? lastCard + CARD_STEP - now : 0;
+                animate(el, Math.max(heroDelay + i++ * step, afterCards));
+              } else if (el === card) {
+                // Не раніше, ніж через CARD_STEP після попередньої картки, навіть якщо та вийшла минулим кроком скролу.
+                lastCard = Math.max(now + heroDelay + i * step, lastCard + CARD_STEP);
+                cardStart.set(card, lastCard);
+                cardsBefore = true;
+                animate(el, lastCard - now);
+              } else {
+                const n = inner.get(card) ?? 0;
+                inner.set(card, n + 1);
+                const afterCard = (cardStart.get(card) ?? -Infinity) + CARD_INNER - now;
+                animate(el, Math.max(afterCard, 0) + n * STEP);
+              }
+            }
           });
         };
 

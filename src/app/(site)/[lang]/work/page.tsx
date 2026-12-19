@@ -114,7 +114,7 @@ export default async function WorksPage() {
       {works.length > 0 ? (
         <ol aria-label={t.listLabel} className="mt-section flex flex-col">
           {works.map((work, index) => (
-            <li key={work.slug}>
+            <li key={work.slug} data-reveal="card">
               <WorkRow work={work} index={index} locale={locale} t={t} />
             </li>
           ))}
@@ -179,7 +179,6 @@ function WorkRow({
       {/* Обкладинка в рамці з відступом, як портрет на головній. Дублює кнопку, тому поза фокусом і скрінрідером. */}
       <Link
         href={href}
-        data-reveal="item"
         tabIndex={-1}
         aria-hidden="true"
         className={`group block border border-line p-3 lg:col-span-7 ${mirrored ? "lg:order-2" : ""}`}
