@@ -31,16 +31,16 @@ function Rule() {
 }
 
 /**
- * Кругла напівпрозора плашка зі словами в колонку й зірочкою.
- * Декоративна: прихована від скрінрідера. На вузькому екрані зменшена до 75 %.
+ * Кругла плашка зі словами в колонку й зірочкою.
+ * Декоративна: прихована від скрінрідера. До 1024 px зменшена до 75 %.
  */
 export function Badge({ words = ["Design", "Creativity", "Strategy"], animated = true, className = "" }: BadgeProps) {
   return (
     <div
       aria-hidden="true"
-      className={`grid origin-bottom-right scale-75 place-items-center md:scale-100 ${animated ? "motion-safe:animate-emerge" : ""} ${className}`}
+      className={`grid origin-bottom-right scale-75 place-items-center lg:scale-100 ${animated ? "motion-safe:animate-emerge" : ""} ${className}`}
     >
-      <svg width="165" height="165" viewBox="0 0 165 165" className="col-start-1 row-start-1 fill-line/60 stroke-accent">
+      <svg width="165" height="165" viewBox="0 0 165 165" className="col-start-1 row-start-1 fill-line stroke-accent">
         <circle cx="82.5" cy="82.5" r="81.5" strokeWidth="1" />
       </svg>
       <div className="col-start-1 row-start-1 flex flex-col items-center gap-2 text-caption uppercase text-ink">

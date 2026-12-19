@@ -62,7 +62,8 @@ export default async function Home() {
         {/* ---------- Hero: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
         <HeroReveal>
         <section className="mt-section grid items-end gap-8 md:grid-cols-5">
-          <div className="flex flex-col self-start md:col-span-3">
+          {/* md:pb-8: коли текст вищий за портрет, кнопки не торкаються смуги послуг. */}
+          <div className="flex flex-col self-start md:col-span-3 md:pb-8">
             <p data-hero="label" className="font-script text-script-sm text-accent-ink md:text-script">{hero.greeting}</p>
             <div data-hero="label" className="flex items-center gap-2">
               <Rule width={81} strokeWidth={2} />
@@ -107,7 +108,7 @@ export default async function Home() {
                 </div>
               </div>
             </div>
-            <div data-hero="extra" className="absolute bottom-8 right-0 lg:-right-6">
+            <div data-hero="extra" className="absolute bottom-4 right-0 lg:-right-6 lg:bottom-8">
               <Badge words={hero.badge} />
             </div>
           </div>

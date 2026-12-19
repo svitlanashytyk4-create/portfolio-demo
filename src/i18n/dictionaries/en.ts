@@ -149,7 +149,7 @@ const en = {
     projects: {
       label: "Experience",
       title: { start: "What I've ", accent: "worked on" } as Accented,
-      text: "Three learning and personal projects. Detailed case studies are coming soon.",
+      text: "Three learning and personal projects. Detailed case studies are on the Works page.",
       didLabel: "What I did",
       items: [
         {
