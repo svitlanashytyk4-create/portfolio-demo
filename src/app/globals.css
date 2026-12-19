@@ -140,3 +140,24 @@
     font-size-adjust: 0.32;
   }
 }
+
+/*
+ * Поява першого екрана (src/animations/HeroReveal.tsx). Елементи data-hero сховані з першого кадру,
+ * щоб до старту GSAP вони не мигнули й не зникли знову; GSAP показує їх по черзі.
+ * Коли рух у системі вимкнено, нічого не ховаємо. Запобіжник: якщо скрипт так і не запустився,
+ * через 2,5 с елементи з'являються самі. Без JavaScript їх одразу показує <noscript> у layout.
+ */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero] {
+      visibility: hidden;
+      animation: hero-failsafe 0s 2.5s forwards;
+    }
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    visibility: visible;
+  }
+}

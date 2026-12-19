@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Rule, Star } from "@/app/(site)/[lang]/_home/decor";
+import { HeroReveal } from "@/animations/HeroReveal";
 import { Button } from "@/components/Button/Button";
 import { isPreviewAsset } from "./_data/preview";
 import { getWorks, type WorkSummary } from "./_data/works";
@@ -55,24 +56,26 @@ export default async function WorksPage() {
 
   return (
     <main>
-      {/* ---------- Вступ ---------- */}
+      {/* ---------- Вступ: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
+      <HeroReveal>
       <section aria-labelledby="works-title" className="mt-section grid items-end gap-8 md:grid-cols-12">
         <div className="flex flex-col self-center md:col-span-7">
-          <p className="font-script text-script-sm text-accent-ink md:text-script">{t.script}</p>
-          <div className="flex items-center gap-2">
+          <p data-hero="label" className="font-script text-script-sm text-accent-ink md:text-script">{t.script}</p>
+          <div data-hero="label" className="flex items-center gap-2">
             <Rule width={81} strokeWidth={2} />
             <Star />
             <span className="ml-4 text-caption uppercase">{t.label}</span>
           </div>
-          <h1 id="works-title" className="mt-4 text-display-sm uppercase md:text-display">
+          <h1 data-hero="title" id="works-title" className="mt-4 text-display-sm uppercase md:text-display">
             <span className="block">{t.title.start}</span>
             <span className="block text-accent-ink">{t.title.accent}</span>
           </h1>
-          <p className="mt-4 text-lead text-ink-muted">{t.text}</p>
+          <p data-hero="text" className="mt-4 text-lead text-ink-muted">{t.text}</p>
         </div>
 
         {works.length > 0 && (
           <nav
+            data-hero="photo"
             aria-label={t.tocLabel}
             className="flex flex-col items-center rounded-t-arch border border-line bg-surface px-6 pb-6 pt-section md:col-span-5"
           >
@@ -102,6 +105,7 @@ export default async function WorksPage() {
           </nav>
         )}
       </section>
+      </HeroReveal>
 
       {/* ---------- Кейси ---------- */}
       {works.length > 0 ? (

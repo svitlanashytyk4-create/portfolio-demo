@@ -51,6 +51,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={locale} className={fontVariables}>
       <body className="overflow-x-clip">
+        {/* Без JavaScript перший екран одразу видно: його ховають до анімації стилі в globals.css (HeroReveal). */}
+        <noscript>
+          <style>{"[data-hero]{visibility:visible!important;animation:none!important}"}</style>
+        </noscript>
         <div id="home" className="mx-auto max-w-content px-4 md:px-8">
           {/* ---------- Шапка ---------- */}
           <header className="relative flex items-center justify-between gap-3 pt-8 md:gap-6">

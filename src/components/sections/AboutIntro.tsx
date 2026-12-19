@@ -1,6 +1,7 @@
 import Image from "next/image";
 import aboutPhoto from "@/assets/about-photo.webp";
 import { BranchPair, IconFolder, IconLayers, Rule, Star } from "@/app/(site)/[lang]/_home/decor";
+import { HeroReveal } from "@/animations/HeroReveal";
 import { Accent } from "@/i18n/Accent";
 import { getDictionary } from "@/i18n/server";
 
@@ -20,28 +21,30 @@ export async function AboutIntro() {
   const { intro } = t.about;
   // Факти ті самі, що на головній.
   const facts = t.home.facts.map((fact, i) => ({ ...fact, icon: factIcons[i] }));
+  // Перший екран з'являється по черзі (data-hero, src/animations/HeroReveal.tsx).
   return (
+    <HeroReveal>
     <section aria-labelledby="about-page-title" className="mt-section grid items-center gap-8 md:grid-cols-12">
       {/* isolate: гілочки з -z-10 лягають за текст, але над фоном сторінки. */}
       <div className="relative isolate flex flex-col md:col-span-7">
         {/* Дві гілочки тонкою лінією як ледь помітний фон за текстом (прозорість 20 %), у правому нижньому куті колонки. */}
         <BranchPair className="absolute bottom-0 right-0 -z-10 w-1/2 opacity-20 sm:w-1/3 md:w-2/5" />
-        <p className="font-script text-script-sm text-accent-ink lg:text-script">{intro.script}</p>
-        <div className="flex items-center gap-2">
+        <p data-hero="label" className="font-script text-script-sm text-accent-ink lg:text-script">{intro.script}</p>
+        <div data-hero="label" className="flex items-center gap-2">
           <Rule width={81} strokeWidth={2} />
           <Star />
           <span className="ml-4 text-caption uppercase">{intro.label}</span>
         </div>
-        <h1 id="about-page-title" className="mt-4 text-display-sm md:text-display">
+        <h1 data-hero="title" id="about-page-title" className="mt-4 text-display-sm md:text-display">
           <Accent text={intro.title} />
         </h1>
-        <p className="mt-3 text-lead">{intro.lead}</p>
-        <p className="mt-6 text-body text-ink-muted">{intro.text}</p>
+        <p data-hero="text" className="mt-3 text-lead">{intro.lead}</p>
+        <p data-hero="text" className="mt-6 text-body text-ink-muted">{intro.text}</p>
       </div>
 
       {/* Фото в рамці `sage`, як у розділі «Про мене» на головній. */}
       <div className="md:col-span-5">
-        <div className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
+        <div data-hero="photo" className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
           <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
             <Image
               src={aboutPhoto}
@@ -54,7 +57,7 @@ export async function AboutIntro() {
         </div>
       </div>
 
-      <dl className="flex flex-col divide-y divide-canvas/30 bg-sage p-8 text-canvas md:col-span-12 md:flex-row md:divide-x md:divide-y-0">
+      <dl data-hero="extra" className="flex flex-col divide-y divide-canvas/30 bg-sage p-8 text-canvas md:col-span-12 md:flex-row md:divide-x md:divide-y-0">
         {facts.map((fact) => (
           <div
             key={fact.label}
@@ -69,5 +72,6 @@ export async function AboutIntro() {
         ))}
       </dl>
     </section>
+    </HeroReveal>
   );
 }

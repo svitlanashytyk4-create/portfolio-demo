@@ -28,6 +28,7 @@ import { localePath } from "@/i18n/config";
 import { Accent } from "@/i18n/Accent";
 import { alternatesFor } from "@/i18n/metadata";
 import { getDictionary, getLocale } from "@/i18n/server";
+import { HeroReveal } from "@/animations/HeroReveal";
 
 // Іконки до текстів із файлів мов (src/i18n/dictionaries): у тому самому порядку.
 const serviceIcons = [<IconComputer key="c" />, <IconPalette key="p" />, <IconSparkles key="s" />, <IconLotus key="l" />];
@@ -54,35 +55,40 @@ export default async function Home() {
 
   return (
       <main>
-        {/* ---------- Hero ---------- */}
+        {/* ---------- Hero: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
+        <HeroReveal>
         <section className="mt-section grid items-end gap-8 md:grid-cols-5">
           <div className="flex flex-col self-start md:col-span-3">
-            <p className="font-script text-script-sm text-accent-ink md:text-script">{hero.greeting}</p>
-            <div className="flex items-center gap-2">
+            <p data-hero="label" className="font-script text-script-sm text-accent-ink md:text-script">{hero.greeting}</p>
+            <div data-hero="label" className="flex items-center gap-2">
               <Rule width={81} strokeWidth={2} />
               <Star />
               <span className="ml-4 text-lead">{hero.role}</span>
             </div>
-            <h1 className="mt-4 text-display-sm uppercase md:text-display">
+            <h1 data-hero="title" className="mt-4 text-display-sm uppercase md:text-display">
               {hero.title.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </h1>
-            <p className="mt-3 text-lead">{hero.text}</p>
+            <p data-hero="text" className="mt-3 text-lead">{hero.text}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href={localePath(locale, "/work")} size="lg" arrow>
-                {hero.viewWork}
-              </Button>
-              <Button href="#contacts" variant="secondary" size="lg">
-                {hero.workTogether}
-              </Button>
+              <div data-hero="actions">
+                <Button href={localePath(locale, "/work")} size="lg" arrow>
+                  {hero.viewWork}
+                </Button>
+              </div>
+              <div data-hero="actions">
+                <Button href="#contacts" variant="secondary" size="lg">
+                  {hero.workTogether}
+                </Button>
+              </div>
             </div>
           </div>
 
           <div className="relative w-full md:col-span-2">
-            <div className="rounded-t-arch border-2 border-b-0 border-sage px-4 pt-3">
+            <div data-hero="photo" className="rounded-t-arch border-2 border-b-0 border-sage px-4 pt-3">
               <div className="rounded-t-arch bg-sage pt-6">
                 <Image
                   src={portrait}
@@ -93,9 +99,12 @@ export default async function Home() {
                 />
               </div>
             </div>
-            <Badge words={hero.badge} className="absolute bottom-8 right-0 lg:-right-6" />
+            <div data-hero="extra" className="absolute bottom-8 right-0 lg:-right-6">
+              <Badge words={hero.badge} />
+            </div>
           </div>
         </section>
+        </HeroReveal>
 
         {/* ---------- Послуги ---------- */}
         <section
