@@ -35,7 +35,11 @@ export function HeroReveal({ children }: { children: ReactNode }) {
         // Видимі вже зараз — спрацював запобіжник або стилі не сховали: анімувати пізно, інакше буде блимання.
         if (items.length === 0 || getComputedStyle(items[0]).visibility !== "hidden") return;
 
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          // Один раз: після повернення на сторінку перший екран уже стоїть на місці.
+          onComplete: () => items.forEach((el) => (el.dataset.shown = "")),
+        });
         const of = (kind: keyof typeof AT) => items.filter((el) => el.dataset.hero === kind);
         /** Звичайна поява знизу з прозорості; вид без елементів на сторінці пропускаємо. */
         const rise = (kind: keyof typeof AT, vars: gsap.TweenVars = {}) => {

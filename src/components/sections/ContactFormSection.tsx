@@ -16,11 +16,11 @@ export async function ContactFormSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* isolate: гілочки з -z-10 лягають за текст, але над фоном сторінки. */}
         <div className="relative isolate flex flex-col lg:col-span-5">
-          <div className="flex items-center gap-2">
+          <div data-reveal="mark" className="flex items-center gap-2">
             <Rule width={81} strokeWidth={2} />
             <Star />
           </div>
-          <h2 id="contact-form-title" className="mt-4 text-display-sm">
+          <h2 data-reveal="title" id="contact-form-title" className="mt-4 text-display-sm">
             <Accent text={t.contact.form.title} />
           </h2>
           {/* Дві гілочки тонкою лінією: до 1024 px ледь помітним фоном праворуч від заголовка, від 1024 px — більші, під заголовком. */}

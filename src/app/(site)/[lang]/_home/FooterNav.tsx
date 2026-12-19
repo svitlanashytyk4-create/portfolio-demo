@@ -22,7 +22,7 @@ export function FooterNav({ items, ariaLabel }: { items: NavItem[]; ariaLabel: s
         {items.map((item) => {
           const current = item.href === activeHref;
           return (
-            <li key={item.href}>
+            <li key={item.href} data-reveal="item">
               <a
                 href={item.href}
                 aria-current={current ? "page" : undefined}

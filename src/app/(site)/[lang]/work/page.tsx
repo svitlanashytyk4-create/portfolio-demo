@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Rule, Star } from "@/app/(site)/[lang]/_home/decor";
 import { HeroReveal } from "@/animations/HeroReveal";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { Button } from "@/components/Button/Button";
 import { isPreviewAsset } from "./_data/preview";
 import { getWorks, type WorkSummary } from "./_data/works";
@@ -56,6 +57,8 @@ export default async function WorksPage() {
 
   return (
     <main>
+      {/* Вміст нижче першого екрана з'являється при скролі (data-reveal, src/animations/ScrollReveal.tsx). */}
+      <ScrollReveal>
       {/* ---------- Вступ: з'являється по черзі (data-hero, src/animations/HeroReveal.tsx) ---------- */}
       <HeroReveal>
       <section aria-labelledby="works-title" className="mt-section grid items-end gap-8 md:grid-cols-12">
@@ -117,7 +120,7 @@ export default async function WorksPage() {
           ))}
         </ol>
       ) : (
-        <div className="mt-section flex flex-col items-center gap-4 rounded-t-arch border border-line bg-surface px-8 pb-8 pt-section text-center">
+        <div data-reveal="item" className="mt-section flex flex-col items-center gap-4 rounded-t-arch border border-line bg-surface px-8 pb-8 pt-section text-center">
           <Star />
           <p className="text-heading">{t.emptyTitle}</p>
           <p className="text-body text-ink-muted">{t.emptyText}</p>
@@ -129,20 +132,22 @@ export default async function WorksPage() {
 
       {/* ---------- Заклик написати ---------- */}
       <section
+        data-reveal="item"
         aria-labelledby="works-cta-title"
         className="mt-section flex flex-col items-center gap-6 border border-line bg-surface p-8 text-center md:flex-row md:justify-between md:text-left"
       >
         <div className="flex flex-col">
-          <p className="font-script text-script-sm text-accent-ink md:text-script">{t.ctaScript}</p>
-          <h2 id="works-cta-title" className="text-display-sm uppercase">
+          <p data-reveal="text" className="font-script text-script-sm text-accent-ink md:text-script">{t.ctaScript}</p>
+          <h2 data-reveal="title" id="works-cta-title" className="text-display-sm uppercase">
             <Accent text={t.ctaTitle} />
           </h2>
-          <p className="mt-2 text-body text-ink-muted">{t.ctaText}</p>
+          <p data-reveal="text" className="mt-2 text-body text-ink-muted">{t.ctaText}</p>
         </div>
         <Button href={localePath(locale, "/#contacts")} size="lg" arrow>
           {t.cta}
         </Button>
       </section>
+      </ScrollReveal>
     </main>
   );
 }
@@ -168,47 +173,51 @@ function WorkRow({
     <article
       id={work.slug}
       aria-labelledby={titleId}
-      className="grid scroll-mt-8 items-center gap-8 border-t border-line py-section lg:grid-cols-12"
+      className="relative grid scroll-mt-8 items-center gap-8 py-section lg:grid-cols-12"
     >
+      <span data-reveal="line" aria-hidden="true" className="absolute inset-x-0 top-0 border-t border-line" />
       {/* Обкладинка в рамці з відступом, як портрет на головній. Дублює кнопку, тому поза фокусом і скрінрідером. */}
       <Link
         href={href}
+        data-reveal="item"
         tabIndex={-1}
         aria-hidden="true"
         className={`group block border border-line p-3 lg:col-span-7 ${mirrored ? "lg:order-2" : ""}`}
       >
-        <div className="relative aspect-cover w-full overflow-hidden bg-surface">
-          <Image
-            src={work.cover}
-            alt=""
-            fill
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            unoptimized={isPreviewAsset(work.cover)}
-            className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
-          />
+        <div data-reveal="photo" className="relative aspect-cover w-full overflow-hidden bg-surface">
+          <div data-parallax="" className="absolute inset-0">
+            <Image
+              src={work.cover}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              unoptimized={isPreviewAsset(work.cover)}
+              className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+            />
+          </div>
         </div>
       </Link>
 
       <div className={`flex flex-col gap-4 lg:col-span-5 ${mirrored ? "lg:order-1" : ""}`}>
-        <div aria-hidden="true" className="flex items-center gap-4">
+        <div data-reveal="line" aria-hidden="true" className="flex items-center gap-4">
           <span className="text-display-sm text-accent-ink lining-nums">{number(index)}</span>
           <span className="flex-1 border-t border-accent" />
           <Star />
         </div>
 
-        <p className="text-caption uppercase text-ink-muted">
+        <p data-reveal="text" className="text-caption uppercase text-ink-muted">
           {work.draft && <span className="text-danger">{t.draft} · </span>}
           {work.tags.join(" · ")}
         </p>
 
-        <h2 id={titleId} className="flex flex-col gap-2">
+        <h2 data-reveal="title" id={titleId} className="flex flex-col gap-2">
           <span className="text-display-sm uppercase">{name}</span>
           {subtitle && <span className="text-lead text-ink-muted first-letter:uppercase">{subtitle}</span>}
         </h2>
 
-        <p className="text-body text-ink-muted">{work.summary}</p>
+        <p data-reveal="text" className="text-body text-ink-muted">{work.summary}</p>
 
-        <dl className="flex gap-8 border-y border-line py-3">
+        <dl data-reveal="line" className="flex gap-8 border-y border-line py-3">
           {work.role && (
             <div className="flex flex-col">
               <dt className="text-caption uppercase text-ink-muted">{t.role}</dt>
@@ -221,7 +230,7 @@ function WorkRow({
           </div>
         </dl>
 
-        <div className="mt-2">
+        <div data-reveal="text" className="mt-2">
           <Button href={href} variant="secondary" arrow>
             {t.view}
           </Button>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CursorStar } from "@/animations/CursorStar";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { Star } from "./_home/decor";
 import { Footer } from "./_home/Footer";
 import { HeaderLanguage } from "./_home/HeaderLanguage";
@@ -52,9 +53,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={locale} className={fontVariables}>
       <body className="overflow-x-clip">
-        {/* Без JavaScript перший екран одразу видно: його ховають до анімації стилі в globals.css (HeroReveal). */}
+        {/* Без JavaScript усе одразу видно: до анімації вміст ховають стилі в globals.css (HeroReveal, ScrollReveal). */}
         <noscript>
-          <style>{"[data-hero]{visibility:visible!important;animation:none!important}"}</style>
+          <style>{"[data-hero],[data-reveal]{visibility:visible!important;animation:none!important}"}</style>
         </noscript>
         <div id="home" className="mx-auto max-w-content px-4 md:px-8">
           {/* ---------- Шапка ---------- */}
@@ -80,7 +81,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
           {children}
 
-          <Footer />
+          <ScrollReveal>
+            <Footer />
+          </ScrollReveal>
         </div>
 
         {/* Плашка режиму превʼю чернеток; поза превʼю нічого не показує. */}

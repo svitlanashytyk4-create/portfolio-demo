@@ -53,15 +53,16 @@ export function ContactChannels({ t, newTab }: { t: Copy; newTab: string }) {
     <section
       id="contact-channels"
       aria-labelledby="contact-channels-title"
+      data-reveal="item"
       className="mt-8 border border-line bg-surface p-6 md:p-8"
     >
-      <h2 id="contact-channels-title" className="text-caption uppercase">
+      <h2 data-reveal="title" id="contact-channels-title" className="text-caption uppercase">
         {t.title}
       </h2>
 
       <ul className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
         {channels.map((channel) => (
-          <li key={channel.label} className="flex justify-center">
+          <li key={channel.label} data-reveal="item" className="flex justify-center">
             <a
               href={channel.href}
               {...(channel.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -79,7 +80,7 @@ export function ContactChannels({ t, newTab }: { t: Copy; newTab: string }) {
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-line pt-6 text-center">
+      <div data-reveal="line" className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-line pt-6 text-center">
         <span className="text-body text-ink-muted">{t.copyLabel}</span>
         <span className="text-body text-ink">{CONTACT_EMAIL}</span>
         <Button variant="secondary" onClick={copyEmail}>

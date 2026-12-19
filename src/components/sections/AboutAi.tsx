@@ -14,36 +14,36 @@ export async function AboutAi() {
   const { ai } = (await getDictionary()).about;
   return (
     <section aria-labelledby="about-ai-title" className="mt-section">
-      <div className="flex items-center gap-2">
+      <div data-reveal="mark" className="flex items-center gap-2">
         <Rule width={81} strokeWidth={2} />
         <Star />
         <span className="ml-4 text-caption uppercase">{ai.label}</span>
       </div>
-      <h2 id="about-ai-title" className="mt-4 text-display-sm">
+      <h2 data-reveal="title" id="about-ai-title" className="mt-4 text-display-sm">
         <Accent text={ai.title} />
       </h2>
-      <p className="mt-3 text-body text-ink-muted">{ai.text}</p>
+      <p data-reveal="text" className="mt-3 text-body text-ink-muted">{ai.text}</p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="flex flex-col gap-4 bg-sage p-8 text-canvas">
+        <div data-reveal="item" className="flex flex-col gap-4 bg-sage p-8 text-canvas">
           <div className="flex items-center gap-3">
             <IconSparkles />
             <h3 className="text-heading">{ai.helpsTitle}</h3>
           </div>
           <ul className="flex flex-col gap-2 text-body">
             {ai.helps.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item} data-reveal="item">{item}</li>
             ))}
           </ul>
         </div>
-        <div className="flex flex-col gap-4 border border-line bg-surface p-8">
+        <div data-reveal="item" className="flex flex-col gap-4 border border-line bg-surface p-8">
           <div className="flex items-center gap-3">
             <Star />
             <h3 className="text-heading">{ai.decideTitle}</h3>
           </div>
           <ul className="flex flex-col gap-2 text-body">
             {ai.decide.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item} data-reveal="item">{item}</li>
             ))}
           </ul>
         </div>

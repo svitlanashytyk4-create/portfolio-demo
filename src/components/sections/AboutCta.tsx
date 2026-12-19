@@ -18,11 +18,11 @@ export async function AboutCta() {
   return (
     <section aria-labelledby="about-cta-title" className="mt-section flex flex-col items-center gap-4 text-center">
       <Star />
-      <h2 id="about-cta-title" className="text-display-sm">
+      <h2 data-reveal="title" id="about-cta-title" className="text-display-sm">
         <Accent text={cta.title} />
       </h2>
-      <p className="text-body text-ink-muted">{cta.text}</p>
-      <div className="mt-4 flex flex-col items-center gap-4 md:flex-row">
+      <p data-reveal="text" className="text-body text-ink-muted">{cta.text}</p>
+      <div data-reveal="text" className="mt-4 flex flex-col items-center gap-4 md:flex-row">
         <Button href={localePath(locale, "/#contacts")} size="lg" arrow>
           {cta.discuss}
         </Button>

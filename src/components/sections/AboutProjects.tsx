@@ -16,26 +16,26 @@ export async function AboutProjects() {
   const { projects } = (await getDictionary()).about;
   return (
     <section aria-labelledby="about-projects-title" className="mt-section">
-      <div className="flex items-center gap-2">
+      <div data-reveal="mark" className="flex items-center gap-2">
         <Rule width={81} strokeWidth={2} />
         <Star />
         <span className="ml-4 text-caption uppercase">{projects.label}</span>
       </div>
-      <h2 id="about-projects-title" className="mt-4 text-display-sm">
+      <h2 data-reveal="title" id="about-projects-title" className="mt-4 text-display-sm">
         <Accent text={projects.title} />
       </h2>
-      <p className="mt-3 text-body text-ink-muted">{projects.text}</p>
+      <p data-reveal="text" className="mt-3 text-body text-ink-muted">{projects.text}</p>
 
       <ul className="mt-8 grid gap-6 lg:grid-cols-3">
         {projects.items.map((project) => (
-          <li key={project.title} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6">
+          <li key={project.title} data-reveal="item" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6">
             <p className="text-caption uppercase text-accent-ink">{project.label}</p>
             <h3 className="text-heading">{project.title}</h3>
             <p className="text-body text-ink-muted">{project.text}</p>
             <p className="mt-3 text-caption uppercase">{projects.didLabel}</p>
             <ul className="flex flex-col gap-2 text-body">
               {project.mine.map((item) => (
-                <li key={item} className="flex items-center gap-3">
+                <li key={item} data-reveal="item" className="flex items-center gap-3">
                   <Star className="size-4" />
                   {item}
                 </li>

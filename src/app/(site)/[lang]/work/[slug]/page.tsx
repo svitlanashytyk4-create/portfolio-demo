@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Rule, Star } from "@/app/(site)/[lang]/_home/decor";
 import { HeroReveal } from "@/animations/HeroReveal";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { Button } from "@/components/Button/Button";
 import { CaseContent } from "../_data/CaseContent";
 import { isPreviewAsset } from "../_data/preview";
@@ -69,6 +70,8 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
 
   return (
     <main>
+      {/* Вміст нижче першого екрана з'являється при скролі (data-reveal, src/animations/ScrollReveal.tsx). */}
+      <ScrollReveal>
       {/* Перший екран (data-hero) з'являється по черзі: src/animations/HeroReveal.tsx. */}
       <HeroReveal>
       <article aria-labelledby="case-title" className="mt-section flex flex-col gap-8">
@@ -104,15 +107,17 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
         </header>
 
         <div data-hero="photo" className="relative aspect-cover w-full overflow-hidden border border-line bg-surface">
-          <Image
-            src={work.cover}
-            alt={work.coverAlt}
-            fill
-            priority
-            unoptimized={isPreviewAsset(work.cover)}
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover"
-          />
+          <div data-parallax="" className="absolute inset-0">
+            <Image
+              src={work.cover}
+              alt={work.coverAlt}
+              fill
+              priority
+              unoptimized={isPreviewAsset(work.cover)}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover"
+            />
+          </div>
         </div>
 
         <div className="md:grid md:grid-cols-12">
@@ -125,10 +130,10 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
 
       <section aria-labelledby="case-cta-title" className="mt-section flex flex-col items-center gap-4 text-center">
         <Star />
-        <h2 id="case-cta-title" className="text-display-sm">
+        <h2 data-reveal="title" id="case-cta-title" className="text-display-sm">
           <Accent text={t.ctaTitle} />
         </h2>
-        <div className="mt-4 flex flex-col items-center gap-4 md:flex-row">
+        <div data-reveal="text" className="mt-4 flex flex-col items-center gap-4 md:flex-row">
           <Button href={localePath(lang, "/#contacts")} size="lg" arrow>
             {t.cta}
           </Button>
@@ -137,6 +142,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
           </Button>
         </div>
       </section>
+      </ScrollReveal>
     </main>
   );
 }

@@ -36,15 +36,18 @@ export function WorkCard({ title, description, href, image, imageAlt, unoptimize
       }
     >
       {/* fill: розмір файлу за шляхом невідомий, тому картинка заповнює рамку aspect-cover. */}
-      <div className="relative aspect-cover w-full">
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          unoptimized={unoptimized}
-          className="object-cover"
-        />
+      {/* data-reveal і data-parallax діють лише всередині ScrollReveal (на сайті); сама картка нерухома. */}
+      <div data-reveal="photo" className="relative aspect-cover w-full overflow-hidden">
+        <div data-parallax="" className="absolute inset-0">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            unoptimized={unoptimized}
+            className="object-cover"
+          />
+        </div>
       </div>
       <div className="flex flex-col gap-2 p-6">
         <h3 className="text-heading group-hover:underline">{title}</h3>

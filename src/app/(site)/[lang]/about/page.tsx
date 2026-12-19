@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { AboutAi } from "@/components/sections/AboutAi";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutIntro } from "@/components/sections/AboutIntro";
@@ -19,10 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AboutPage() {
   return (
     <main>
+      <ScrollReveal>
       <AboutIntro />
       <AboutProjects />
       <AboutAi />
       <AboutCta />
+      </ScrollReveal>
     </main>
   );
 }

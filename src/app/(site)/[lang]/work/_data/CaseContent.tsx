@@ -11,16 +11,21 @@ import { isPreviewAsset } from "./preview";
 /** Картинка всередині тексту. Розмір файлу заздалегідь невідомий, тому висота за пропорцією файлу (h-auto). */
 function CaseImage({ src, alt, title }: { src: string; alt?: string; title?: string }) {
   return (
-    <Image
-      src={src}
-      alt={alt ?? ""}
-      title={title}
-      width={1600}
-      height={1200}
-      unoptimized={isPreviewAsset(src)}
-      sizes="(max-width: 768px) 100vw, 768px"
-      className="block h-auto w-full border border-line"
-    />
+    // span: картинка стоїть усередині абзацу. Розкривається й рухається при скролі (ScrollReveal).
+    <span data-reveal="photo" className="block overflow-hidden border border-line">
+      <span data-parallax="" className="block">
+        <Image
+          src={src}
+          alt={alt ?? ""}
+          title={title}
+          width={1600}
+          height={1200}
+          unoptimized={isPreviewAsset(src)}
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="block h-auto w-full"
+        />
+      </span>
+    </span>
   );
 }
 
@@ -42,5 +47,9 @@ const prose = [
 ].join(" ");
 
 export function CaseContent({ content }: { content: RenderableTreeNode }) {
-  return <div className={prose}>{Markdoc.renderers.react(content, React, { components: { CaseImage } })}</div>;
+  return (
+    <div data-reveal-prose="" className={prose}>
+      {Markdoc.renderers.react(content, React, { components: { CaseImage } })}
+    </div>
+  );
 }

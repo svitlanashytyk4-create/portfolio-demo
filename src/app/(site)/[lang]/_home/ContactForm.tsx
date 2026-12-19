@@ -148,6 +148,7 @@ export function ContactForm({ locale, copy: contactCopy }: ContactFormProps) {
           <form action={formAction} onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
             <input type="hidden" name="lang" value={locale} />
             <div className="grid gap-6 lg:grid-cols-2">
+              <div data-reveal="item">
               <FormField
                 id={fieldIds.name}
                 label={contactCopy.name}
@@ -158,6 +159,8 @@ export function ContactForm({ locale, copy: contactCopy }: ContactFormProps) {
                 error={Boolean(errors.name)}
                 errorMessage={errors.name}
               />
+              </div>
+              <div data-reveal="item">
               <FormField
                 id={fieldIds.email}
                 label={contactCopy.email}
@@ -170,7 +173,9 @@ export function ContactForm({ locale, copy: contactCopy }: ContactFormProps) {
                 error={Boolean(errors.email)}
                 errorMessage={errors.email}
               />
+              </div>
             </div>
+            <div data-reveal="item">
             <FormField
               id={fieldIds.message}
               label={contactCopy.message}
@@ -183,6 +188,7 @@ export function ContactForm({ locale, copy: contactCopy }: ContactFormProps) {
               error={Boolean(errors.message)}
               errorMessage={errors.message}
             />
+            </div>
 
             {/* Пастка для ботів: прихована з екрана й від скрінрідерів, без Tab і автозаповнення. */}
             <div aria-hidden="true" className="sr-only">
@@ -190,7 +196,7 @@ export function ContactForm({ locale, copy: contactCopy }: ContactFormProps) {
               <input id="contact-topic-ref" type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
             </div>
 
-            <div>
+            <div data-reveal="text">
               <Button type="submit" size="lg" arrow={!pending} disabled={pending}>
                 {pending ? contactCopy.submitting : contactCopy.submit}
               </Button>

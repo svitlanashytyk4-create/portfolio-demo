@@ -34,7 +34,7 @@ export async function Footer() {
       <Branch className="pointer-events-none absolute bottom-16 right-2 hidden h-auto w-20 rotate-45 text-line opacity-60 md:block" />
 
       <div className="relative grid gap-8 text-center md:grid-cols-3">
-        <div className="flex flex-col items-center gap-3">
+        <div data-reveal="item" className="flex flex-col items-center gap-3">
           <Link href={localePath(locale, "/#home")} className={`${linkClass} text-caption uppercase`}>
             {t.header.logo}
           </Link>
@@ -48,10 +48,10 @@ export async function Footer() {
         <FooterNav items={navItemsFor(locale)} ariaLabel={t.footer.navLabel} />
 
         <div className="flex flex-col items-center gap-2">
-          <p className="text-caption uppercase text-surface">{t.footer.contactsTitle}</p>
+          <p data-reveal="text" className="text-caption uppercase text-surface">{t.footer.contactsTitle}</p>
           <ul className="flex flex-col items-center gap-2">
             {contacts.map((contact) => (
-              <li key={contact.label}>
+              <li key={contact.label} data-reveal="item">
                 {contact.href ? (
                   <a
                     href={contact.href}
@@ -70,7 +70,7 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="relative mt-8 flex flex-col gap-4 border-t border-canvas/30 pt-6 md:flex-row md:items-center md:justify-between">
+      <div data-reveal="line" className="relative mt-8 flex flex-col gap-4 border-t border-canvas/30 pt-6 md:flex-row md:items-center md:justify-between">
         <p className="text-caption text-surface">© {year} Svitlana Design</p>
         <Link href={localePath(locale, "/#home")} className={`${linkClass} inline-flex items-center gap-2 text-caption uppercase`}>
           <Star />

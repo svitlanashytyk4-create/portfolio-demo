@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
@@ -19,9 +20,11 @@ export default async function ContactPage() {
   const t = await getDictionary();
   return (
     <main>
+      <ScrollReveal>
       <ContactIntro />
       <ContactChannels t={t.contact.channels} newTab={t.common.newTab} />
       <ContactFormSection />
+      </ScrollReveal>
     </main>
   );
 }

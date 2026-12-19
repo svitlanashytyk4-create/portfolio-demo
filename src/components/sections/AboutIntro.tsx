@@ -46,13 +46,15 @@ export async function AboutIntro() {
       <div className="md:col-span-5">
         <div data-hero="photo" className="rounded-tl-arch rounded-br-arch border-2 border-sage p-3">
           <div className="overflow-hidden rounded-tl-arch rounded-br-arch bg-surface">
-            <Image
-              src={aboutPhoto}
-              alt={t.common.portraitAlt}
-              priority
-              sizes="(max-width: 768px) 90vw, 40vw"
-              className="aspect-portrait w-full object-cover object-top"
-            />
+            <div data-parallax="">
+              <Image
+                src={aboutPhoto}
+                alt={t.common.portraitAlt}
+                priority
+                sizes="(max-width: 768px) 90vw, 40vw"
+                className="aspect-portrait w-full object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </div>
